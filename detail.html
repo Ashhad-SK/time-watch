@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch Detail — TimeWatch</title>
+  <meta name="description" content="View watch details at TimeWatch — premium luxury watches in Bhatkal." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+</head>
+<body>
+
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curRing"></div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="logo" onclick="location.href='index.html'">
+      <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="logo-img">
+      <span>TimeWatch</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link active" href="collection.html">Collection</a>
+      <!-- <a class="nav-link" href="collection.html#brands">Brands</a> -->
+      <a class="nav-link" href="women.html">For Her</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="Contact.html">Contact</a>
+    </div>
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- DETAIL CONTENT -->
+  <div id="detailContent"></div>
+
+  <!-- NOT FOUND FALLBACK (hidden by default) -->
+  <div id="notFound" style="display:none; text-align:center; padding:200px 40px">
+    <div style="font-size:48px; font-style:italic; color:var(--white); margin-bottom:16px">Watch not found</div>
+    <p style="color:var(--muted); font-family:sans-serif; margin-bottom:40px">The watch you're looking for doesn't exist or has been removed.</p>
+    <button class="btn-primary" onclick="location.href='collection.html'">Back to Collection</button>
+  </div>
+
+  <!-- WHATSAPP FLOAT -->
+  <div class="wa-float" onclick="openWhatsApp('Hello! I\'m interested in a watch from TimeWatch.')" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="global-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="footer-logo">
+          <span>TimeWatch</span>
+        </div>
+        <p class="footer-tagline">Premium luxury watches in Bhatkal including Rolex, Tissot, Casio, Seiko and more.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <div class="footer-links">
+          <a class="footer-link" href="index.html">Home</a>
+          <a class="footer-link" href="collection.html">Collection</a>
+          <a class="footer-link" href="collection.html#brands">Brands</a>
+          <a class="footer-link" href="info.html#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <span class="footer-link">Bhatkal, Karnataka</span>
+          <span class="footer-link">+91 7353432767</span>
+          <span class="footer-link">WhatsApp Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 TimeWatch — Luxury Watches in Bhatkal</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    const watches = window.watches;
+    const WA = window.WA;
+
+    function openWhatsApp(msg) {
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function swapDetailImages(event) {
+      if (event) event.stopPropagation();
+      const mainImg = document.getElementById('mainDetailImage');
+      const extraImg = document.querySelector('.detail-img-extra img');
+      if (!mainImg || !extraImg) return;
+      const tempSrc = mainImg.src, tempAlt = mainImg.alt;
+      mainImg.src = extraImg.src; mainImg.alt = extraImg.alt;
+      extraImg.src = tempSrc; extraImg.alt = tempAlt;
+    }
+
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+
+    /* ── Nav scroll ── */
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    });
+
+    /* ── Cursor ── */
+    const cur = document.getElementById('cur');
+    const ring = document.getElementById('curRing');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+    function animateCursor() {
+      if (cur && ring) {
+        cur.style.left = `${mouseX}px`; cur.style.top = `${mouseY}px`;
+        ring.style.left = `${mouseX}px`; ring.style.top = `${mouseY}px`;
+      }
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('button,a,[onclick]').forEach(el => {
+      el.addEventListener('mouseenter', () => ring?.classList.add('expand'));
+      el.addEventListener('mouseleave', () => ring?.classList.remove('expand'));
+    });
+
+    function initImageLoadAnimations() {
+      document.querySelectorAll('img').forEach(img => {
+        if (img.complete) img.classList.add('loaded');
+        else img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+      });
+    }
+
+    /* ── Load watch from URL param ── */
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      if (!id) { showNotFound(); return; }
+
+      const watch = watches.find(w => w.id === id);
+      if (!watch) { showNotFound(); return; }
+
+      // Update page title
+      document.title = `${watch.brand} ${watch.name} — TimeWatch`;
+
+      const specs = Object.entries(watch.specs).map(([key, value]) => `
+        <div class="d-spec">
+          <div class="d-spec-label">${key}</div>
+          <div class="d-spec-val">${value}</div>
+        </div>
+      `).join('');
+
+      const extraImageHtml = watch.extraImg ? `
+        <div class="detail-img-extra" onclick="swapDetailImages(event)">
+          <img src="${watch.extraImg}" alt="${watch.name} extra view" loading="lazy" />
+        </div>
+      ` : '';
+
+      document.getElementById('detailContent').innerHTML = `
+        <button class="back-btn" onclick="history.back()">← Back to Collection</button>
+        <div class="detail-hero">
+          <div class="detail-img-wrap">
+            <img id="mainDetailImage" src="${watch.img}" alt="${watch.name}" loading="lazy" />
+            <div class="detail-img-overlay"></div>
+            ${extraImageHtml}
+          </div>
+          <div class="detail-content">
+            <div class="d-brand">${watch.brand}</div>
+            <div class="d-name">${watch.name}</div>
+            <div class="d-ref">Ref. ${watch.model}</div>
+            <div class="d-divider"></div>
+            <p class="d-desc">${watch.desc}</p>
+            <div class="d-specs">${specs}</div>
+            <div class="d-price">${watch.price}</div>
+            <button class="wa-buy" onclick="openWhatsApp('Hello! I am interested in the ${watch.brand} ${watch.name} (Ref. ${watch.model}) at ${watch.price}. Is it available?')">
+              Buy via WhatsApp
+            </button>
+          </div>
+        </div>
+      `;
+
+      initImageLoadAnimations();
+
+      // Rebind cursor hover after DOM update
+      document.querySelectorAll('button,a,[onclick]').forEach(el => {
+        el.addEventListener('mouseenter', () => ring?.classList.add('expand'));
+        el.addEventListener('mouseleave', () => ring?.classList.remove('expand'));
+      });
+    })();
+
+    function showNotFound() {
+      document.getElementById('detailContent').style.display = 'none';
+      document.getElementById('notFound').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

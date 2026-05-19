@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offers &amp; Deals — TimeWatch</title>
+  <meta name="description" content="Exclusive deals and limited-time offers on premium luxury watches at TimeWatch, Bhatkal." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+</head>
+<body>
+
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curRing"></div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="logo" onclick="location.href='index.html'">
+      <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="logo-img">
+      <span>TimeWatch</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="collection.html">Collection</a>
+      <a class="nav-link" href="women.html">For Her</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </div>
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="offers-page-hero">
+    <div>
+      <div class="sec-eyebrow">Limited Time</div>
+      <h1>Current<br><em>Offers &amp; Deals</em></h1>
+      <p style="color:var(--muted); font-family:sans-serif; font-size:13px; line-height:1.9; max-width:520px; margin-top:24px">
+        Handpicked promotions on our most-loved timepieces. Prices are negotiable — reach us on WhatsApp for your best deal.
+      </p>
+      <div style="margin-top:36px; display:flex; gap:14px; flex-wrap:wrap">
+        <button class="btn-primary" onclick="openWhatsApp('Hello! I saw the offers on TimeWatch and want to know more.')">Ask on WhatsApp</button>
+        <button class="btn-secondary" onclick="location.href='collection.html'">Full Collection →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFERS FULL GRID -->
+  <section class="offers-full-section reveal">
+    <div class="section-header" style="margin-bottom:64px">
+      <div class="sec-eyebrow">All Promotions</div>
+      <div class="sec-title">Active Deals</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="offers-full-grid" id="offersFullGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- WOMEN OFFERS CTA -->
+  <section class="experience-section reveal" style="background:var(--dark2)">
+    <div class="exp-visual">
+      <img class="exp-img-main" src="img/fossil/fossilleatherh.jpeg" alt="Women's Collection" />
+      <img class="exp-img-accent" src="img/casio/casioclassicpink.jpeg" alt="Women's watches" />
+    </div>
+    <div class="exp-text">
+      <div class="sec-eyebrow">For Her</div>
+      <div class="sec-title">Women's Gift<br>Wrapping — Free</div>
+      <div class="sec-line"></div>
+      <p style="margin-top:24px">Every watch from our Women's Collection ships in a premium gift box with tissue wrapping and a personalised note — at no extra charge. The perfect gesture.</p>
+      <p>Send us a WhatsApp message with her occasion and budget, and we'll suggest the perfect timepiece.</p>
+      <div style="margin-top:36px; display:flex; gap:14px; flex-wrap:wrap">
+        <button class="btn-primary" onclick="location.href='women.html'">Browse For Her →</button>
+        <button class="btn-secondary" onclick="openWhatsApp('Hello! I\'m looking for a gift from the Women\'s Collection at TimeWatch.')">Gift Enquiry</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER / NOTIFY CTA -->
+  <section class="stats-section reveal" style="background:var(--dark3)">
+    <div class="stat-box">
+      <span class="stat-num" style="font-size:clamp(22px,3vw,36px); font-style:italic">New Deals Every Week</span>
+      <span class="stat-label">Drop your WhatsApp number to get notified</span>
+    </div>
+    <div class="stat-box">
+      <button class="btn-primary" onclick="openWhatsApp('Hello! Please add me to the TimeWatch offers list.')">Get Offer Alerts</button>
+    </div>
+  </section>
+
+  <!-- WHATSAPP FLOAT -->
+  <div class="wa-float" onclick="openWhatsApp('Hello! I\'m interested in the current offers at TimeWatch.')" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="global-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="footer-logo">
+          <span>TimeWatch</span>
+        </div>
+        <p class="footer-tagline">Premium luxury watches in Bhatkal including Rolex, Tissot, Casio, Seiko and more.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <div class="footer-links">
+          <a class="footer-link" href="index.html">Home</a>
+          <a class="footer-link" href="collection.html">Collection</a>
+          <a class="footer-link" href="women.html">For Her</a>
+          <a class="footer-link" href="offers.html">Offers</a>
+          <a class="footer-link" href="about.html">About</a>
+          <a class="footer-link" href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <span class="footer-link">Bhatkal, Karnataka</span>
+          <span class="footer-link">+91 7353432767</span>
+          <span class="footer-link">WhatsApp Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 TimeWatch — Luxury Watches in Bhatkal</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    const offers = window.offers || [];
+    const WA = window.WA;
+
+    function openWhatsApp(msg) {
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+
+    function renderOffersGrid() {
+      const el = document.getElementById('offersFullGrid');
+      if (!el) return;
+      el.innerHTML = offers.map(offer => {
+        const link = offer.link
+          ? offer.link
+          : (offer.watchId ? `detail.html?id=${offer.watchId}` : '#');
+        const ctaText = offer.link === 'women.html' ? 'Shop For Her →' : 'View Watch →';
+        return `
+          <div class="offer-full-card" onclick="location.href='${link}'">
+            <div class="offer-full-img">
+              <img src="${offer.img}" alt="${offer.title}" loading="lazy" />
+            </div>
+            <div class="offer-full-body">
+              <div class="offer-full-tag">${offer.tag}</div>
+              <div class="offer-full-title">${offer.title}</div>
+              <p class="offer-full-desc">${offer.desc}</p>
+              <div class="offer-full-pricing">
+                ${offer.originalPrice ? `<span class="offer-full-original">${offer.originalPrice}</span>` : ''}
+                <span class="offer-full-price" style="color:${offer.color}">${offer.offerPrice}</span>
+                <span class="offer-full-saving">${offer.saving}</span>
+              </div>
+              <div class="offer-full-expiry">⏱ ${offer.expiry}</div>
+              <button class="offer-cta-btn" onclick="event.stopPropagation(); location.href='${link}'">${ctaText}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      initImageLoadAnimations();
+    }
+
+    function initImageLoadAnimations() {
+      document.querySelectorAll('img').forEach(img => {
+        if (img.complete) img.classList.add('loaded');
+        else img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+      });
+    }
+
+    function initReveal() {
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => {
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          observer.observe(el);
+        });
+      }, 100);
+    }
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    });
+
+    const cur = document.getElementById('cur');
+    const ring = document.getElementById('curRing');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+    function animateCursor() {
+      if (cur && ring) {
+        cur.style.left = `${mouseX}px`; cur.style.top = `${mouseY}px`;
+        ring.style.left = `${mouseX}px`; ring.style.top = `${mouseY}px`;
+      }
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('button,a,[onclick]').forEach(el => {
+      el.addEventListener('mouseenter', () => ring?.classList.add('expand'));
+      el.addEventListener('mouseleave', () => ring?.classList.remove('expand'));
+    });
+
+    renderOffersGrid();
+    initReveal();
+    initImageLoadAnimations();
+  </script>
+</body>
+</html>

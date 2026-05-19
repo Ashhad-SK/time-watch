@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimeWatch — Premium Luxury Watches</title>
+  <meta name="description" content="Buy premium luxury watches in Bhatkal. Explore Rolex, Rado, Hublot, Seiko, Casio, Tissot and Fossil watches with authentic collections and premium service." />
+  <meta name="keywords" content="Luxury watches in Bhatkal, Watch shop in Bhatkal, Rolex watches Bhatkal, Rado watches Bhatkal, Casio watches Bhatkal, Premium watches Karnataka, Watch showroom Bhatkal" />
+  <meta name="author" content="Time Watch" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://the-time-watch.netlify.app/" />
+  <meta property="og:title" content="Luxury Watches in Bhatkal | Time Watch" />
+  <meta property="og:description" content="Discover premium luxury watches in Bhatkal including Rolex, Rado, Tissot, Casio and more." />
+  <meta property="og:image" content="https://the-time-watch.netlify.app/img/fossil/fossilleather.jpeg" />
+  <meta property="og:url" content="https://the-time-watch.netlify.app/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Luxury Watches in Bhatkal | Time Watch" />
+  <meta name="twitter:description" content="Premium branded watches in Bhatkal with authentic collections." />
+  <meta name="twitter:image" content="https://the-time-watch.netlify.app/img/seikho/seikhoorange.jpeg" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"JewelryStore",
+    "name":"TimeWatch",
+    "image":"https://the-time-watch.netlify.app/img/logo.png",
+    "url":"https://the-time-watch.netlify.app/",
+    "telephone":"+91 7353432767",
+    "address":{
+      "@type":"PostalAddress",
+      "addressLocality":"Bhatkal",
+      "addressRegion":"Karnataka",
+      "addressCountry":"India"
+    },
+    "description":"Luxury watches in Bhatkal including Rolex, Casio, Seiko, Tissot, Fossil and Hublot."
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+</head>
+<body>
+
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curRing"></div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="logo" onclick="location.href='index.html'">
+      <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch Luxury Watches Bhatkal" class="logo-img">
+      <span>TimeWatch</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link active" href="index.html">Home</a>
+      <a class="nav-link" href="collection.html">Collection</a>
+      <a class="nav-link" href="women.html">For Her</a>
+      <a class="nav-link" href="offers.html">Offers</a>
+      <a class="nav-link" href="About.html">About</a>
+      <a class="nav-link" href="Contact.html">Contact</a>
+    </div>
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO CAROUSEL -->
+  <section class="hero-carousel" id="heroCarousel">
+    <div class="hc-track" id="hcTrack">
+      <!-- Slide 1 — Rolex -->
+      <div class="hc-slide">
+        <img class="hc-img" src="img/rolex/rolexblackrubber.jpeg" alt="Rolex Cosmograph Daytona" />
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <div class="hc-eyebrow">Rolex · Iconic</div>
+          <h2 class="hc-title">Cosmograph<br><em>Daytona</em></h2>
+          <button class="btn-primary" onclick="location.href='detail.html?id=6'">View Watch</button>
+        </div>
+      </div>
+      <!-- Slide 2 — Seiko -->
+      <div class="hc-slide">
+        <img class="hc-img" src="img/seikho/seikhoorange.jpeg" alt="Seiko 5 Sports GMT" />
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <div class="hc-eyebrow">Seiko · Vibrant</div>
+          <h2 class="hc-title">5 Sports<br><em>GMT Mandarina</em></h2>
+          <button class="btn-primary" onclick="location.href='detail.html?id=2'">View Watch</button>
+        </div>
+      </div>
+      <!-- Slide 3 — Tissot -->
+      <div class="hc-slide">
+        <img class="hc-img" src="img/tisot/tisotgreen.jpeg" alt="Tissot Le Locle Green" />
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <div class="hc-eyebrow">Tissot · Swiss</div>
+          <h2 class="hc-title">Le Locle<br><em>Green Dial</em></h2>
+          <button class="btn-primary" onclick="location.href='detail.html?id=9'">View Watch</button>
+        </div>
+      </div>
+      <!-- Slide 4 — Fossil -->
+      <div class="hc-slide">
+        <img class="hc-img" src="img/fossil/fossilleather.jpeg" alt="Fossil Machine Chronograph" />
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <div class="hc-eyebrow">Fossil · Sale</div>
+          <h2 class="hc-title">Machine<br><em>Chronograph</em></h2>
+          <button class="btn-primary" onclick="location.href='detail.html?id=4'">View Watch</button>
+        </div>
+      </div>
+      <!-- Slide 5 — Offer: Pre-Order 25% Off -->
+      <div class="hc-slide hc-slide-offer">
+        <img class="hc-img" src="img/hublot/hublotblue.jpeg" alt="Pre-Order 25% Off" />
+        <div class="hc-overlay hc-overlay-dark"></div>
+        <div class="hc-content">
+          <div class="hc-offer-tag">Pre-Order Deal</div>
+          <div class="hc-eyebrow">Limited Slots Available</div>
+          <h2 class="hc-title">Pre-Order &amp;<br><em>Save 25%</em></h2>
+          <p class="hc-offer-desc">Reserve any watch before it arrives — 25% off the listed price. Pay on delivery, no upfront charge.</p>
+          <button class="btn-primary" onclick="openWhatsApp('Hello! I want to pre-order a watch and avail the 25% off offer.')">Enquire on WhatsApp</button>
+        </div>
+      </div>
+      <!-- Slide 6 — Offer: Bundle 2 Watches ₹3,000 -->
+      <div class="hc-slide hc-slide-offer">
+        <img class="hc-img" src="img/hublot/hublotgoldblack.jpeg" alt="Bundle Deal 2 Watches ₹3000" />
+        <div class="hc-overlay hc-overlay-dark"></div>
+        <div class="hc-content">
+          <div class="hc-offer-tag">Bundle Deal</div>
+          <div class="hc-eyebrow">Hublot · Edifice · Tissot · Fossil</div>
+          <h2 class="hc-title">Any 2 Watches<br><em>for ₹3,000</em></h2>
+          <p class="hc-offer-desc">Pick any two watches from Hublot, Casio Edifice, Tissot, or Fossil — get both for just ₹3,000.</p>
+          <button class="btn-primary" onclick="openWhatsApp('Hello! I want to avail the 2 watches for ₹3,000 bundle deal.')">Claim This Deal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prev / Next arrows -->
+    <button class="hc-arrow hc-prev" onclick="hcMove(-1)" aria-label="Previous">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15,18 9,12 15,6"/></svg>
+    </button>
+    <button class="hc-arrow hc-next" onclick="hcMove(1)" aria-label="Next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9,6 15,12 9,18"/></svg>
+    </button>
+
+    <!-- Dots -->
+    <div class="hc-dots" id="hcDots">
+      <button class="hc-dot active" onclick="hcGoto(0)"></button>
+      <button class="hc-dot" onclick="hcGoto(1)"></button>
+      <button class="hc-dot" onclick="hcGoto(2)"></button>
+      <button class="hc-dot" onclick="hcGoto(3)"></button>
+      <button class="hc-dot hc-dot-offer" onclick="hcGoto(4)"></button>
+      <button class="hc-dot hc-dot-offer" onclick="hcGoto(5)"></button>
+    </div>
+
+    <!-- Slide counter -->
+    <div class="hc-counter"><span id="hcCurrent">01</span> / 06</div>
+  </section>
+
+  <style>
+    /* ── Hero Carousel ── */
+    .hero-carousel {
+      position: relative;
+      height: 70vh;
+      min-height: 480px;
+      max-height: 680px;
+      overflow: hidden;
+      background: #000;
+      margin-top: 72px; /* clear fixed nav */
+    }
+    .hc-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.75s cubic-bezier(0.77,0,0.175,1);
+      will-change: transform;
+    }
+    .hc-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .hc-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+      transform: scale(1.03);
+      transition: transform 8s ease;
+    }
+    .hc-slide.active .hc-img { transform: scale(1); }
+    .hc-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0,0,0,0.65) 0%,
+        rgba(0,0,0,0.18) 55%,
+        rgba(0,0,0,0.45) 100%
+      );
+    }
+    .hc-overlay-dark {
+      background: linear-gradient(
+        135deg,
+        rgba(0,0,0,0.82) 0%,
+        rgba(0,0,0,0.42) 60%,
+        rgba(0,0,0,0.65) 100%
+      ) !important;
+    }
+
+    /* Offer badge tag */
+    .hc-offer-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      font-weight: 700;
+      padding: 6px 14px;
+      margin-bottom: 14px;
+    }
+    .hc-offer-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      font-family: sans-serif;
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 28px;
+    }
+
+    .hc-content {
+      position: absolute;
+      bottom: 14%;
+      left: var(--section-x);
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s 0.3s, transform 0.55s 0.3s;
+    }
+    .hc-slide.active .hc-content { opacity: 1; transform: translateY(0); }
+    .hc-eyebrow {
+      font-size: 9px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-family: sans-serif;
+      margin-bottom: 12px;
+    }
+    .hc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 28px;
+    }
+    .hc-title em { color: var(--gold); font-style: italic; }
+
+    /* Arrows */
+    .hc-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(201,168,76,0.35);
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      color: var(--gold);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .hc-arrow:hover { background: rgba(201,168,76,0.15); border-color: var(--gold); }
+    .hc-arrow svg { width: 20px; height: 20px; }
+    .hc-prev { left: 28px; }
+    .hc-next { right: 28px; }
+
+    /* Dots */
+    .hc-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .hc-dot {
+      width: 24px;
+      height: 2px;
+      background: rgba(201,168,76,0.3);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, width 0.3s;
+      padding: 0;
+    }
+    .hc-dot.active { background: var(--gold); width: 42px; }
+    /* Offer slides get a slightly different dot colour hint */
+    .hc-dot-offer { background: rgba(201,168,76,0.15); }
+    .hc-dot-offer.active { background: var(--gold2); }
+
+    /* Slide counter */
+    .hc-counter {
+      position: absolute;
+      bottom: 18px;
+      right: var(--section-x);
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-family: sans-serif;
+      color: rgba(201,168,76,0.5);
+      z-index: 10;
+    }
+    #hcCurrent { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .hero-carousel { height: 65vh; min-height: 420px; margin-top: 60px; }
+      .hc-content { left: 20px; bottom: 16%; }
+      .hc-prev { left: 10px; }
+      .hc-next { right: 10px; }
+      .hc-arrow { width: 36px; height: 36px; }
+      .hc-counter { right: 16px; }
+      .hc-offer-desc { font-size: 12px; max-width: 90vw; }
+    }
+    /* ── Fix: ensure offer & women card images are visible (opacity fallback) ── */
+    .offer-card-img-wrap img,
+    .col-card-img {
+      opacity: 1 !important;
+      transition: transform 0.6s ease, filter 0.4s, opacity 0.5s ease;
+    }
+  </style>
+
+  <script>
+    /* ── Carousel logic ── */
+    (function() {
+      let current = 0;
+      const total = 6;
+      const track = document.getElementById('hcTrack');
+      const slides = track ? track.querySelectorAll('.hc-slide') : [];
+      const dots = document.querySelectorAll('.hc-dot');
+      const counter = document.getElementById('hcCurrent');
+      let autoTimer;
+
+      function goTo(idx) {
+        slides[current]?.classList.remove('active');
+        dots[current]?.classList.remove('active');
+        current = (idx + total) % total;
+        slides[current]?.classList.add('active');
+        dots[current]?.classList.add('active');
+        if (track) track.style.transform = `translateX(-${current * 100}%)`;
+        if (counter) counter.textContent = String(current + 1).padStart(2, '0');
+      }
+
+      window.hcMove = function(dir) { clearInterval(autoTimer); goTo(current + dir); startAuto(); };
+      window.hcGoto = function(idx)  { clearInterval(autoTimer); goTo(idx); startAuto(); };
+
+      function startAuto() { autoTimer = setInterval(() => goTo(current + 1), 5500); }
+
+      goTo(0);
+      startAuto();
+
+      // Swipe support
+      let tx = 0;
+      const el = document.getElementById('heroCarousel');
+      if (el) {
+        el.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+        el.addEventListener('touchend',   e => {
+          const dx = e.changedTouches[0].clientX - tx;
+          if (Math.abs(dx) > 48) { clearInterval(autoTimer); goTo(current + (dx < 0 ? 1 : -1)); startAuto(); }
+        }, { passive: true });
+      }
+    })();
+
+    function openWhatsApp(msg) {
+      window.open(`https://wa.me/917353432767?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span>Rolex</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Rado</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Hublot</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Seiko</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Casio</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Tissot</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Fossil</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Chronograph</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Rolex</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Rado</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Hublot</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Seiko</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Casio</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Tissot</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Fossil</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Chronograph</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats-section reveal">
+    <div class="stat-box"><span class="stat-num">7+</span><span class="stat-label">Iconic Brands</span></div>
+    <div class="stat-box"><span class="stat-num">500+</span><span class="stat-label">Watches Sold</span></div>
+    <div class="stat-box"><span class="stat-num">Premium</span><span class="stat-label">Grade</span></div>
+    <div class="stat-box"><span class="stat-num">24/7</span><span class="stat-label">WhatsApp Support</span></div>
+  </section>
+
+  <!-- OFFERS STRIP -->
+  <section class="offers-section reveal" id="offersStrip">
+    <div class="offers-header">
+      <div>
+        <div class="sec-eyebrow">Exclusive Deals</div>
+        <div class="sec-title">Current Offers</div>
+        <div class="sec-line"></div>
+      </div>
+      <button class="btn-secondary" onclick="location.href='offers.html'" style="flex-shrink:0">All Offers →</button>
+    </div>
+    <div class="offers-grid" id="homeOffersGrid"></div>
+  </section>
+
+  <!-- BRANDS CAROUSEL -->
+  <section class="brands-section reveal">
+    <div class="section-header">
+      <div class="sec-eyebrow">Our Selections</div>
+      <div class="sec-title">Shop by Design Profile</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="brands-row">
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Rolex'"><div class="brand-tile-name">Rolex</div><div class="brand-tile-cnt">10+ models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Hublot'"><div class="brand-tile-name">Hublot</div><div class="brand-tile-cnt">10+ models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Seiko'"><div class="brand-tile-name">Seiko</div><div class="brand-tile-cnt">4 models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Casio'"><div class="brand-tile-name">Casio</div><div class="brand-tile-cnt">5+ models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Tissot'"><div class="brand-tile-name">Tissot</div><div class="brand-tile-cnt">6+ models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Patek'"><div class="brand-tile-name">Patek Philippe</div><div class="brand-tile-cnt">5+ models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Fossil'"><div class="brand-tile-name">Fossil</div><div class="brand-tile-cnt">5+ models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Cartier'"><div class="brand-tile-name">Cartier</div><div class="brand-tile-cnt">3 models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Gshock'"><div class="brand-tile-name">G-Shock</div><div class="brand-tile-cnt">4 models</div><div class="brand-tile-bar"></div></div>
+      <div class="brand-tile" onclick="location.href='collection.html?brand=Rado'"><div class="brand-tile-name">Rado</div><div class="brand-tile-cnt">2 models</div><div class="brand-tile-bar"></div></div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="new-arrivals reveal">
+    <div class="section-header">
+      <div class="sec-eyebrow">Just Dropped</div>
+      <div class="sec-title">New Arrivals</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="arrival-grid" id="arrivalGrid"></div>
+  </section>
+
+  <!-- FEATURED MASONRY -->
+  <section class="featured-section reveal">
+    <div class="featured-intro">
+      <div class="section-header" style="margin-bottom:0">
+        <div class="sec-eyebrow">Handpicked</div>
+        <div class="sec-title">Featured Pieces</div>
+        <div class="sec-line"></div>
+      </div>
+      <div class="featured-intro-right">Each timepiece in our collection is explicitly inspected for mechanical balance, structural weight, and aesthetic execution before delivery</div>
+    </div>
+    <div class="watches-masonry" id="featuredMasonry"></div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="best-sellers reveal">
+    <div class="section-header">
+      <div class="sec-eyebrow">Top Picks</div>
+      <div class="sec-title">Best Sellers</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="bestseller-grid" id="bestsellerGrid"></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience-section reveal">
+    <div class="exp-visual">
+      <img class="exp-img-main" src="img/patek/pgoldblackh.jpeg" alt="Watch craftsmanship" />
+      <img class="exp-img-accent" src="img/patek/psquareblack.jpeg" alt="Watch detail" />
+    </div>
+    <div class="exp-text">
+      <div class="sec-eyebrow">The TimeWatch Way</div>
+      <div class="sec-title">A Different Kind<br>of Watch Store</div>
+      <div class="sec-line"></div>
+      <p style="margin-top:24px">We believe buying a luxury watch should be as enjoyable as wearing one. That's why every purchase at TimeWatch is a personal, guided experience — not a transaction.</p>
+      <p>Whether you're a first-time buyer or a seasoned collector, we're here to help you find the perfect timepiece.</p>
+      <div class="exp-perks">
+        <div class="perk"><div class="perk-icon">✦</div><div><div class="perk-title">Premium Craftsmanship</div><div class="perk-desc">Every timepiece is personally selected for material precision and structural finish.</div></div></div>
+        <div class="perk"><div class="perk-icon">◈</div><div><div class="perk-title">WhatsApp-First Service</div><div class="perk-desc">Real humans, instant replies. No bots, no wait times.</div></div></div>
+        <div class="perk"><div class="perk-icon">⬡</div><div><div class="perk-title">Doorstep Delivery</div><div class="perk-desc">Insured shipping across India with real-time tracking.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WOMEN'S COLLECTION PREVIEW -->
+  <section class="collection-section reveal" id="womenPreviewSection">
+    <div class="section-header">
+      <div class="sec-eyebrow">For Her</div>
+      <div class="sec-title">Women's Collection</div>
+      <div class="sec-line"></div>
+    </div>
+    <div style="max-width:560px; margin-bottom:48px">
+      <p style="color:var(--muted); font-family:sans-serif; font-size:13px; line-height:1.9">A hand-curated selection of elegant timepieces — rose gold finishes, sapphire crystals, and Swiss precision — chosen exclusively for her.</p>
+    </div>
+    <div class="collection-grid" id="womenPreviewGrid"></div>
+    <div style="text-align:center; margin-top:60px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap">
+      <button class="btn-primary" onclick="location.href='women.html'">Shop For Her →</button>
+      <button class="btn-secondary" onclick="location.href='collection.html'">Full Catalogue</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials reveal">
+    <div class="section-header" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+      <div class="sec-eyebrow">What Clients Say</div>
+      <div class="sec-title">Trusted by Collectors</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Got my Tissot Le Locle in perfect condition. The whole process via WhatsApp was smooth — like buying from a friend who knows watches."</p>
+        <div class="testi-author">Mohammed. — Manglore</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Best watch shopping experience I've had. The Rolex I purchased was exactly as described, came in a stunning presentation box. Highly recommend."</p>
+        <div class="testi-author">Zaid. — Bangalore</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Fast delivery, genuine product, and the direct video review helped me confirm the design metrics prior to dispatch. The Casio Edifice was a perfect gift for my dad."</p>
+        <div class="testi-author">Ajmal. — Udupi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP FLOAT -->
+  <div class="wa-float" onclick="openWhatsApp('Hello! I\'m interested in a watch from TimeWatch.')" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="global-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="footer-logo">
+          <span>TimeWatch</span>
+        </div>
+        <p class="footer-tagline">Premium luxury watches in Bhatkal including Rolex, Tissot, Casio, Seiko and more.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <div class="footer-links">
+          <a class="footer-link" href="index.html">Home</a>
+          <a class="footer-link" href="collection.html">Collection</a>
+          <a class="footer-link" href="collection.html#brands">Brands</a>
+          <a class="footer-link" href="info.html#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <span class="footer-link">Bhatkal, Karnataka</span>
+          <span class="footer-link">+91 7353432767</span>
+          <span class="footer-link">WhatsApp Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 TimeWatch — Luxury Watches in Bhatkal</div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

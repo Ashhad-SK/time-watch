@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — TimeWatch</title>
+  <meta name="description" content="Contact TimeWatch on WhatsApp for instant support. Premium luxury watches in Bhatkal, Karnataka." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+  <style>
+    .faq-item {
+      background: var(--dark2);
+      border-bottom: 1px solid rgba(201,168,76,0.06);
+    }
+    .faq-q {
+      padding: 26px 32px;
+      font-size: 13px;
+      color: var(--white);
+      font-style: italic;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+    }
+    .faq-q:hover { color: var(--gold); }
+    .faq-icon {
+      color: var(--gold);
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: sans-serif;
+      line-height: 1.8;
+      padding: 0 32px;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 32px 26px; }
+    @media (max-width: 768px) {
+      .faq-q { padding: 20px; font-size: 12px; }
+      .faq-a { padding: 0 20px; }
+      .faq-item.open .faq-a { padding: 0 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curRing"></div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="logo" onclick="location.href='index.html'">
+      <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="logo-img">
+      <span>TimeWatch</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="collection.html">Collection</a>
+      <a class="nav-link" href="women.html">For Her</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link active" href="contact.html">Contact</a>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="about-hero">
+    <h1>Let's Talk<br>Watches</h1>
+  </div>
+
+  <!-- CONTACT BODY -->
+  <div class="contact-section">
+    <div class="contact-info">
+      <div class="sec-eyebrow">Reach Us</div>
+      <div class="sec-title">Get in Touch</div>
+      <div class="sec-line" style="margin:20px 0 28px"></div>
+      <p>The fastest way to reach us is WhatsApp. Send us a message and we'll respond within minutes. Whether you have a question, want to negotiate a price, or need advice — we're here.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="ci-icon">📱</div>
+          <div>
+            <div class="ci-label">WhatsApp</div>
+            <div class="ci-val">+91 735343 2767</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-val">Bhatkal, Karnataka, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">⏱</div>
+          <div>
+            <div class="ci-label">Hours</div>
+            <div class="ci-val">10am – 9pm, 7 days a week</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-wa">
+        <button class="wa-big" onclick="openWhatsApp('Hello! I\'d like to enquire about a watch from TimeWatch.')">
+          <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Message Us on WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-eyebrow">FAQ</div>
+      <div class="sec-title" style="margin-bottom:24px;font-size:32px">Common Questions</div>
+      <div class="sec-line" style="margin-bottom:36px"></div>
+      <div style="background:rgba(201,168,76,0.08);display:flex;flex-direction:column;gap:1px">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What grade of execution can I expect?<span class="faq-icon">+</span></div>
+          <div class="faq-a">We select master-grade alternate builds constructed with weighted steel structures, high-clarity glass elements, and robust mechanics.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Do you ship across India?<span class="faq-icon">+</span></div>
+          <div class="faq-a">Yes, we ship pan-India with insured, fully-tracked shipping at no extra cost on orders above ₹5,000.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Can I negotiate the price?<span class="faq-icon">+</span></div>
+          <div class="faq-a">Absolutely. Drop us a WhatsApp message and we'll do our best to work within your budget.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What is your exchange or return policy?<span class="faq-icon">+</span></div>
+          <div class="faq-a">All sales are final due to our high-turnover curation process. We send comprehensive HD macro videos of your exact piece on WhatsApp for your sign-off before dispatch.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP FLOAT -->
+  <div class="wa-float" onclick="openWhatsApp('Hello! I\'m interested in a watch from TimeWatch.')" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="global-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="footer-logo">
+          <span>TimeWatch</span>
+        </div>
+        <p class="footer-tagline">Premium luxury watches in Bhatkal including Rolex, Tissot, Casio, Seiko and more.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <div class="footer-links">
+          <a class="footer-link" href="index.html">Home</a>
+          <a class="footer-link" href="collection.html">Collection</a>
+          <a class="footer-link" href="about.html">About</a>
+          <a class="footer-link" href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <span class="footer-link">Bhatkal, Karnataka</span>
+          <span class="footer-link">+91 7353432767</span>
+          <span class="footer-link">WhatsApp Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 TimeWatch — Luxury Watches in Bhatkal</div>
+  </footer>
+
+  <script>
+    const WA = "917353432767";
+    function openWhatsApp(msg) { window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank'); }
+    function toggleFaq(el) {
+      const item = el.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    });
+    const cur = document.getElementById('cur');
+    const ring = document.getElementById('curRing');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+    function animateCursor() {
+      if (cur && ring) { cur.style.left=`${mouseX}px`; cur.style.top=`${mouseY}px`; ring.style.left=`${mouseX}px`; ring.style.top=`${mouseY}px`; }
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('button,a,[onclick]').forEach(el => {
+      el.addEventListener('mouseenter', () => ring?.classList.add('expand'));
+      el.addEventListener('mouseleave', () => ring?.classList.remove('expand'));
+    });
+  </script>
+</body>
+</html>

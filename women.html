@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Her — TimeWatch</title>
+  <meta name="description" content="A curated collection of elegant timepieces designed for women. Explore Tissot, Fossil, Cartier, Rolex and more in rose gold, pearl, and pastel finishes." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+
+  <style>
+    /* ══════════════════════════════════════════
+       WOMEN'S PAGE — PINK GOLD DESIGN SYSTEM
+    ══════════════════════════════════════════ */
+    :root {
+      --pg-rose:       #e8a598;
+      --pg-blush:      #f5c6bb;
+      --pg-deep:       #c4756a;
+      --pg-gold:       #d4956a;
+      --pg-cream:      #fdf6f0;
+      --pg-dark:       #1a1118;
+      --pg-dark2:      #221520;
+      --pg-dark3:      #2e1b28;
+      --pg-text:       #e8d5d0;
+      --pg-muted:      #9e8080;
+      --pg-border:     rgba(232,165,152,0.15);
+      --pg-glow:       rgba(212,149,106,0.18);
+    }
+
+    /* Base overrides for this page */
+    body { background: var(--pg-dark); color: var(--pg-text); overflow-x: hidden; }
+
+    /* ── NAV ── */
+    #mainNav {
+      background: rgba(26,17,24,0.92);
+      border-bottom: 1px solid var(--pg-border);
+    }
+    #mainNav.scrolled {
+      background: rgba(26,17,24,0.98);
+      box-shadow: 0 4px 40px rgba(196,117,106,0.08);
+    }
+    .logo span { color: var(--pg-rose); }
+    .nav-link { color: var(--pg-muted); text-decoration: none; }
+    .nav-link:hover, .nav-link.active { color: var(--pg-rose); }
+    .nav-link.active::after { background: var(--pg-rose); }
+    .menu-toggle span { background: var(--pg-rose); }
+
+    /* ── HERO ── */
+    .w-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--pg-dark);
+    }
+    .w-hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(212,149,106,0.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 50% at 20% 70%, rgba(232,165,152,0.08) 0%, transparent 60%);
+    }
+    .w-hero-orb {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,149,106,0.12), transparent 70%);
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+    .w-hero-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(232,165,152,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232,165,152,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      pointer-events: none;
+    }
+    .w-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 0 var(--section-x);
+      text-align: center;
+    }
+    .w-hero-tag {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--pg-rose);
+      font-family: sans-serif;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .w-hero-tag::before, .w-hero-tag::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--pg-rose);
+      opacity: 0.5;
+    }
+    .w-hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 400;
+      color: var(--pg-cream);
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin: 0 0 28px;
+    }
+    .w-hero-h1 em {
+      font-style: italic;
+      color: var(--pg-rose);
+    }
+    .w-hero-sub {
+      font-size: 13px;
+      color: var(--pg-muted);
+      font-family: sans-serif;
+      letter-spacing: 1px;
+      line-height: 1.9;
+      margin-bottom: 48px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .w-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 40px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+    }
+    .w-btn-primary {
+      background: linear-gradient(135deg, var(--pg-rose), var(--pg-gold));
+      color: #fff;
+    }
+    .w-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,149,106,0.35); }
+    .w-btn-secondary {
+      background: transparent;
+      border: 1px solid var(--pg-border);
+      color: var(--pg-rose);
+    }
+    .w-btn-secondary:hover { background: var(--pg-border); }
+    .w-hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── TICKER ── */
+    .w-ticker {
+      background: var(--pg-dark2);
+      border-top: 1px solid var(--pg-border);
+      border-bottom: 1px solid var(--pg-border);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+    .w-ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 25s linear infinite;
+      white-space: nowrap;
+    }
+    .w-ticker-item {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--pg-muted);
+      font-family: sans-serif;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .w-ticker-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--pg-rose);
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION COMMON ── */
+    .w-section { padding: 100px var(--section-x); }
+    .w-eyebrow {
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--pg-rose);
+      font-family: sans-serif;
+      margin-bottom: 16px;
+    }
+    .w-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      color: var(--pg-cream);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .w-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, var(--pg-rose), transparent);
+      margin-bottom: 0;
+    }
+
+    /* ── FEATURE SPLIT ── */
+    .w-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .w-feature.reverse { direction: rtl; }
+    .w-feature.reverse > * { direction: ltr; }
+    .w-feature-img {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+    .w-feature-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+      filter: sepia(10%) saturate(110%);
+    }
+    .w-feature-img:hover img { transform: scale(1.04); }
+    .w-feature-img-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(232,165,152,0.2);
+      pointer-events: none;
+    }
+    .w-feature-badge {
+      position: absolute;
+      top: 24px; left: 24px;
+      background: linear-gradient(135deg, var(--pg-rose), var(--pg-gold));
+      color: #fff;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      padding: 6px 14px;
+    }
+    .w-feature-text { padding: 20px 0; }
+    .w-feature-text p {
+      font-size: 13px;
+      color: var(--pg-muted);
+      font-family: sans-serif;
+      line-height: 1.9;
+      margin: 24px 0;
+    }
+    .w-feature-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 32px 0;
+    }
+    .w-fspec {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--pg-border);
+      font-family: sans-serif;
+      font-size: 11px;
+    }
+    .w-fspec-label { color: var(--pg-muted); letter-spacing: 2px; text-transform: uppercase; }
+    .w-fspec-val { color: var(--pg-cream); }
+
+    /* ── GRID SECTION ── */
+    .w-grid-section { background: var(--pg-dark2); }
+    .w-grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+    }
+    .w-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .w-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--pg-dark3);
+    }
+    .w-card:first-child {
+      grid-row: span 2;
+    }
+    .w-card-img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s ease;
+      filter: sepia(8%) saturate(105%);
+      opacity: 0;
+    }
+    .w-card-img.loaded { opacity: 1; transition: opacity 0.5s ease, transform 0.7s ease; }
+    .w-card:hover .w-card-img { transform: scale(1.06); }
+    .w-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,17,24,0.88) 0%, transparent 50%);
+      transition: opacity 0.3s;
+    }
+    .w-card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 24px;
+      transform: translateY(8px);
+      transition: transform 0.3s ease;
+    }
+    .w-card:hover .w-card-info { transform: translateY(0); }
+    .w-card-brand {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pg-rose);
+      font-family: sans-serif;
+      margin-bottom: 6px;
+    }
+    .w-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--pg-cream);
+      margin-bottom: 6px;
+    }
+    .w-card-price {
+      font-size: 11px;
+      color: var(--pg-gold);
+      font-family: sans-serif;
+      letter-spacing: 1px;
+    }
+    .w-card-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: linear-gradient(135deg, var(--pg-rose), var(--pg-gold));
+      color: #fff;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      padding: 5px 10px;
+    }
+    .w-card-cta {
+      margin-top: 10px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pg-rose);
+      font-family: sans-serif;
+      opacity: 0;
+      transition: opacity 0.3s 0.05s;
+    }
+    .w-card:hover .w-card-cta { opacity: 1; }
+
+    /* ── PROMISE STRIP ── */
+    .w-promise {
+      background: linear-gradient(135deg, var(--pg-dark3), var(--pg-dark2));
+      border-top: 1px solid var(--pg-border);
+      border-bottom: 1px solid var(--pg-border);
+      padding: 80px var(--section-x);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .w-promise-item {
+      padding: 40px 32px;
+      text-align: center;
+      border-right: 1px solid var(--pg-border);
+    }
+    .w-promise-item:last-child { border-right: none; }
+    .w-promise-icon {
+      font-size: 24px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .w-promise-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--pg-cream);
+      margin-bottom: 10px;
+    }
+    .w-promise-desc {
+      font-size: 11px;
+      color: var(--pg-muted);
+      font-family: sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── FILTER BAR ── */
+    .w-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 32px var(--section-x);
+      background: var(--pg-dark2);
+      border-bottom: 1px solid var(--pg-border);
+      position: sticky;
+      top: 72px;
+      z-index: 90;
+    }
+    .w-filter-btn {
+      padding: 10px 22px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      color: var(--pg-muted);
+      background: transparent;
+      border: 1px solid var(--pg-border);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .w-filter-btn:hover, .w-filter-btn.active {
+      background: linear-gradient(135deg, rgba(232,165,152,0.15), rgba(212,149,106,0.1));
+      color: var(--pg-rose);
+      border-color: rgba(232,165,152,0.4);
+    }
+
+    /* ── ALL WATCHES GRID ── */
+    .w-all-section { padding: 80px var(--section-x); }
+    .w-all-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+    }
+    .w-all-card {
+      background: var(--pg-dark2);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .w-all-card:hover { transform: translateY(-4px); }
+    .w-all-img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+    .w-all-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: sepia(8%) saturate(108%);
+      transition: transform 0.6s ease;
+      opacity: 0;
+    }
+    .w-all-img.loaded { opacity: 1; transition: opacity 0.5s ease, transform 0.6s ease; }
+    .w-all-card:hover .w-all-img { transform: scale(1.05); }
+    .w-all-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: linear-gradient(135deg, var(--pg-rose), var(--pg-gold));
+      color: #fff;
+      font-size: 7px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      padding: 4px 10px;
+    }
+    .w-all-quick {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,17,24,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pg-cream);
+      font-family: sans-serif;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .w-all-card:hover .w-all-quick { opacity: 1; }
+    .w-all-info {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--pg-border);
+    }
+    .w-all-brand {
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pg-rose);
+      font-family: sans-serif;
+      margin-bottom: 5px;
+    }
+    .w-all-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: var(--pg-cream);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .w-all-price {
+      font-size: 11px;
+      color: var(--pg-gold);
+      font-family: sans-serif;
+    }
+
+    /* ── WA BUTTON ── */
+    .w-wa-float {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--pg-rose), var(--pg-gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 8px 32px rgba(212,149,106,0.35);
+      transition: transform 0.3s;
+    }
+    .w-wa-float:hover { transform: scale(1.1); }
+    .w-wa-float svg { width: 24px; height: 24px; fill: #fff; }
+
+    /* ── FOOTER ── */
+    .w-footer {
+      background: var(--pg-dark);
+      border-top: 1px solid var(--pg-border);
+      padding: 80px var(--section-x) 40px;
+    }
+    .w-footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    .w-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--pg-cream);
+    }
+    .w-footer-brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+    .w-footer-tagline { font-size: 12px; color: var(--pg-muted); font-family: sans-serif; line-height: 1.8; }
+    .w-footer-col-title {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--pg-rose);
+      font-family: sans-serif;
+      margin-bottom: 20px;
+    }
+    .w-footer-links { display: flex; flex-direction: column; gap: 12px; }
+    .w-footer-link {
+      font-size: 12px;
+      color: var(--pg-muted);
+      font-family: sans-serif;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .w-footer-link:hover { color: var(--pg-rose); }
+    .w-footer-bottom {
+      border-top: 1px solid var(--pg-border);
+      padding-top: 24px;
+      font-size: 10px;
+      color: var(--pg-muted);
+      font-family: sans-serif;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .w-hero-content { padding: 0 20px; }
+      .w-hero-btns { gap: 12px; }
+      .w-btn { padding: 15px 28px; font-size: 9px; }
+      .w-section { padding: 60px 16px; }
+      .w-feature { grid-template-columns: 1fr; gap: 40px; }
+      .w-feature.reverse { direction: ltr; }
+      .w-grid { grid-template-columns: 1fr 1fr; }
+      .w-card:first-child { grid-row: span 1; }
+      .w-promise { grid-template-columns: 1fr; padding: 60px 16px; gap: 0; }
+      .w-promise-item { border-right: none; border-bottom: 1px solid var(--pg-border); padding: 32px 16px; }
+      .w-promise-item:last-child { border-bottom: none; }
+      .w-filters { padding: 20px 16px; top: 60px; }
+      .w-all-section { padding: 60px 16px; }
+      .w-all-grid { grid-template-columns: repeat(2, 1fr); }
+      .w-footer { padding: 60px 16px 32px; }
+      .w-footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .w-grid-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+    @media (max-width: 400px) {
+      .w-all-grid { grid-template-columns: repeat(2, 1fr); gap: 1px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curRing"></div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="logo" onclick="location.href='index.html'">
+      <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="logo-img">
+      <span>TimeWatch</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="collection.html">Collection</a>
+      <a class="nav-link active" href="women.html">For Her</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="w-hero">
+    <div class="w-hero-bg"></div>
+    <div class="w-hero-lines"></div>
+    <div class="w-hero-orb"></div>
+    <div class="w-hero-content">
+      <div class="w-hero-tag">Exclusively Curated</div>
+      <h1 class="w-hero-h1">Timepieces<br>Made for <em>Her</em></h1>
+      <p class="w-hero-sub">Delicate. Elegant. Precise. A hand-selected collection of watches that honour feminine grace — from rose-gold finishes to pearl-inlaid dials.</p>
+      <div class="w-hero-btns">
+        <button class="w-btn w-btn-primary" onclick="document.getElementById('wCollection').scrollIntoView({behavior:'smooth'})">
+          Shop The Collection
+        </button>
+        <button class="w-btn w-btn-secondary" onclick="openWhatsApp('Hello! I\'m looking for a women\'s watch at TimeWatch.')">
+          Ask on WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="w-ticker">
+    <div class="w-ticker-track">
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Rose Gold</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Tissot</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Fossil</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Cartier</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Pearl Dial</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Rolex Lady</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Sapphire Crystal</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Elegant Series</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Rose Gold</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Tissot</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Fossil</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Cartier</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Pearl Dial</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Rolex Lady</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Sapphire Crystal</span>
+      <span class="w-ticker-item"><span class="w-ticker-dot"></span>Elegant Series</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FEATURED SPLIT — Fossil ═══════════════ -->
+  <section class="w-section">
+    <div class="w-feature">
+      <div class="w-feature-img" onclick="location.href='detail.html?id=4'">
+        <img src="img/fossil/fossilleather.jpeg" alt="Fossil Machine Chronograph" loading="lazy" />
+        <div class="w-feature-img-frame"></div>
+        <div class="w-feature-badge">Editor's Pick</div>
+      </div>
+      <div class="w-feature-text">
+        <div class="w-eyebrow">Fossil · Machine Series</div>
+        <div class="w-title">Dark Elegance,<br><em>Rose Gold Soul</em></div>
+        <div class="w-line"></div>
+        <p>A refined chronograph that pairs a textured gunmetal case with rose-gold sub-dials — striking from wrist to boardroom. The rich brown leather strap adds warmth to every look.</p>
+        <div class="w-feature-specs">
+          <div class="w-fspec"><span class="w-fspec-label">Movement</span><span class="w-fspec-val">Quartz Chronograph</span></div>
+          <div class="w-fspec"><span class="w-fspec-label">Case</span><span class="w-fspec-val">45mm Stainless Steel</span></div>
+          <div class="w-fspec"><span class="w-fspec-label">Strap</span><span class="w-fspec-val">Brown Leather</span></div>
+          <div class="w-fspec"><span class="w-fspec-label">Price</span><span class="w-fspec-val">₹2,000</span></div>
+        </div>
+        <button class="w-btn w-btn-primary" onclick="location.href='detail.html?id=4'">View This Watch</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROMISE STRIP ═══════════════ -->
+  <div class="w-promise">
+    <div class="w-promise-item">
+      <span class="w-promise-icon">✦</span>
+      <div class="w-promise-title">Rose Gold Finishes</div>
+      <div class="w-promise-desc">Every piece in this collection is chosen for its warm-toned metalwork, soft colour palette, and feminine proportions.</div>
+    </div>
+    <div class="w-promise-item">
+      <span class="w-promise-icon">◈</span>
+      <div class="w-promise-title">Gift-Ready Packaging</div>
+      <div class="w-promise-desc">All women's pieces are dispatched in a premium box with tissue wrapping — perfect for gifting to someone special.</div>
+    </div>
+    <div class="w-promise-item">
+      <span class="w-promise-icon">♡</span>
+      <div class="w-promise-title">WhatsApp Styling Help</div>
+      <div class="w-promise-desc">Unsure which piece suits her? Message us with an occasion and budget — we'll suggest the perfect match instantly.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FEATURED MASONRY GRID ═══════════════ -->
+  <section class="w-section w-grid-section">
+    <div class="w-grid-header">
+      <div>
+        <div class="w-eyebrow">Curated Picks</div>
+        <div class="w-title" style="margin-bottom:0">Statement<br>Timepieces</div>
+      </div>
+      <button class="w-btn w-btn-secondary" onclick="document.getElementById('wCollection').scrollIntoView({behavior:'smooth'})">
+        View All →
+      </button>
+    </div>
+    <div class="w-grid" id="wFeaturedGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════ FEATURED SPLIT — Tissot ═══════════════ -->
+  <section class="w-section">
+    <div class="w-feature reverse">
+      <div class="w-feature-img" onclick="location.href='collection.html?brand=Tissot'">
+        <img src="img/tissot/tissotblackgold.jpeg" alt="Tissot for Women" loading="lazy"
+          onerror="this.src='img/fossil/fossilleatherh.jpeg'" />
+        <div class="w-feature-img-frame"></div>
+        <div class="w-feature-badge">Her Favourite</div>
+      </div>
+      <div class="w-feature-text">
+        <div class="w-eyebrow">Tissot · Chronograph Series</div>
+        <div class="w-title">Swiss Precision,<br><em>Feminine Grace</em></div>
+        <div class="w-line"></div>
+        <p>Tissot has long mastered the art of understated luxury — clean dials, gold-tone accents, and Swiss movement that ticks with decades of heritage. A watch that tells more than just time.</p>
+        <div class="w-feature-specs">
+          <div class="w-fspec"><span class="w-fspec-label">Origin</span><span class="w-fspec-val">Swiss Made</span></div>
+          <div class="w-fspec"><span class="w-fspec-label">Finish</span><span class="w-fspec-val">Gold-Tone Steel</span></div>
+          <div class="w-fspec"><span class="w-fspec-label">Glass</span><span class="w-fspec-val">Sapphire Crystal</span></div>
+          <div class="w-fspec"><span class="w-fspec-label">Collection</span><span class="w-fspec-val">6+ Models</span></div>
+        </div>
+        <button class="w-btn w-btn-primary" onclick="location.href='collection.html?brand=Tissot'">Browse Tissot</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FULL COLLECTION ═══════════════ -->
+  <section class="w-all-section" id="wCollection">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:0">
+      <div>
+        <div class="w-eyebrow">Full Edit</div>
+        <div class="w-title" style="margin-bottom:0">All Women's Picks</div>
+      </div>
+      <button class="w-btn w-btn-secondary" onclick="location.href='collection.html'">Full Collection →</button>
+    </div>
+
+    <!-- Filter bar — built dynamically from womenWatches brands -->
+    <div class="w-filters" style="position:static; margin: 32px 0 0; padding: 0;" id="wFilterButtons">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="w-all-grid" id="wAllGrid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div style="text-align:center; margin-top:56px">
+      <button class="w-btn w-btn-primary" onclick="openWhatsApp('Hello! I\'m looking for a women\'s luxury watch. Can you help me find the right one?')">
+        ♡ &nbsp;Ask for a Personal Recommendation
+      </button>
+    </div>
+  </section>
+
+  <!-- WA FLOAT -->
+  <div class="w-wa-float" onclick="openWhatsApp('Hello! I\'m interested in a women\'s watch from TimeWatch.')" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="w-footer">
+    <div class="w-footer-top">
+      <div>
+        <div class="w-footer-brand">
+          <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch">
+          <span>TimeWatch</span>
+        </div>
+        <p class="w-footer-tagline">A curated selection of luxury timepieces for women — rose gold, pearl, and precision craftsmanship.</p>
+      </div>
+      <div>
+        <div class="w-footer-col-title">Navigate</div>
+        <div class="w-footer-links">
+          <a class="w-footer-link" href="index.html">Home</a>
+          <a class="w-footer-link" href="collection.html">Collection</a>
+          <a class="w-footer-link" href="women.html">For Her</a>
+          <a class="w-footer-link" href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="w-footer-col-title">Contact</div>
+        <div class="w-footer-links">
+          <span class="w-footer-link">Bhatkal, Karnataka</span>
+          <span class="w-footer-link">+91 7353432767</span>
+          <span class="w-footer-link">WhatsApp Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="w-footer-bottom">© 2026 TimeWatch — For Her Collection</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    // Use ONLY the dedicated women's watches — not the full catalogue
+    const watches = window.womenWatches || [];
+    const WA = window.WA;
+
+    // Filter brands actually present in women's collection
+    const womenBrands = [...new Set(watches.map(w => w.brand))];
+
+    /* ── Masonry featured grid (top 5) ── */
+    function renderWFeatured() {
+      const el = document.getElementById('wFeaturedGrid');
+      if (!el) return;
+      const items = watches.slice(0, 5);
+      el.innerHTML = items.map((w, i) => `
+        <div class="w-card" onclick="location.href='women-detail.html?id=${w.id}'" style="${i===0?'grid-row:span 2':''}">
+          ${w.badge ? `<div class="w-card-badge">${w.badge}</div>` : ''}
+          <img class="w-card-img" src="${w.img}" alt="${w.name}" loading="lazy" />
+          <div class="w-card-overlay"></div>
+          <div class="w-card-info">
+            <div class="w-card-brand">${w.brand}</div>
+            <div class="w-card-name">${w.name}</div>
+            <div class="w-card-price">${w.price}</div>
+            <div class="w-card-cta">View Details →</div>
+          </div>
+        </div>
+      `).join('');
+      initImgAnim();
+    }
+
+    /* ── All watches grid — only women's watches ── */
+    let wCurrentFilter = 'All';
+    function renderWAll(filter) {
+      const el = document.getElementById('wAllGrid');
+      if (!el) return;
+      const items = filter === 'All' ? watches : watches.filter(w => w.brand === filter);
+      if (items.length === 0) {
+        el.innerHTML = `<div style="grid-column:1/-1; padding:60px 0; text-align:center; color:var(--pg-muted); font-family:sans-serif; font-size:13px">No watches found in this category.</div>`;
+        return;
+      }
+      el.innerHTML = items.map(w => `
+        <div class="w-all-card" onclick="openWhatsApp('Hello! I am interested in the ${w.brand} ${w.name} at ${w.price}. Is it available?')">
+          <div class="w-all-img-wrap">
+            ${w.badge ? `<div class="w-all-badge">${w.badge}</div>` : ''}
+            <img class="w-all-img" src="${w.img}" alt="${w.name}" loading="lazy" />
+            <div class="w-all-quick">Enquire on WhatsApp →</div>
+          </div>
+          <div class="w-all-info">
+            <div class="w-all-brand">${w.brand}</div>
+            <div class="w-all-name">${w.name}</div>
+            <div class="w-all-price">${w.price}</div>
+          </div>
+        </div>
+      `).join('');
+      initImgAnim();
+    }
+
+    /* ── Build filter buttons from actual women's watch brands ── */
+    function buildFilterButtons() {
+      const container = document.getElementById('wFilterButtons');
+      if (!container) return;
+      const brandBtns = womenBrands.map(brand =>
+        `<button class="w-filter-btn" onclick="wSetFilter('${brand}', this)">${brand}</button>`
+      ).join('');
+      container.innerHTML = `<button class="w-filter-btn active" onclick="wSetFilter('All', this)">All</button>${brandBtns}`;
+    }
+
+    function wSetFilter(brand, btn) {
+      wCurrentFilter = brand;
+      document.querySelectorAll('.w-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWAll(brand);
+    }
+
+    /* ── Image load fade ── */
+    function initImgAnim() {
+      document.querySelectorAll('img').forEach(img => {
+        if (img.complete) img.classList.add('loaded');
+        else img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+      });
+    }
+
+    function openWhatsApp(msg) {
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+
+    /* ── Nav scroll ── */
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    });
+
+    /* ── Cursor ── */
+    const cur = document.getElementById('cur');
+    const ring = document.getElementById('curRing');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+    function animateCursor() {
+      if (cur && ring) {
+        cur.style.left = `${mouseX}px`; cur.style.top = `${mouseY}px`;
+        ring.style.left = `${mouseX}px`; ring.style.top = `${mouseY}px`;
+      }
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('button,a,[onclick]').forEach(el => {
+      el.addEventListener('mouseenter', () => ring?.classList.add('expand'));
+      el.addEventListener('mouseleave', () => ring?.classList.remove('expand'));
+    });
+
+    /* ── Init ── */
+    buildFilterButtons();
+    renderWFeatured();
+    renderWAll('All');
+    initImgAnim();
+  </script>
+</body>
+</html>

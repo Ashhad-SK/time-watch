@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection & Brands — TimeWatch</title>
+  <meta name="description" content="Browse our full collection of luxury watches — Rolex, Rado, Hublot, Seiko, Casio, Tissot and Fossil in Bhatkal." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+  <style>
+    /* ══════════════════════════════════════════
+       PAGE TABS
+    ══════════════════════════════════════════ */
+    .page-tabs {
+      display: flex;
+      background: var(--dark2);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      padding: 0 var(--section-x);
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .page-tabs::-webkit-scrollbar { display: none; }
+    .page-tab {
+      padding: 20px 28px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-family: sans-serif;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s;
+      white-space: nowrap;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      flex-shrink: 0;
+    }
+    .page-tab.active, .page-tab:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    /* "For Her" tab gets rose accent */
+    .page-tab.tab-her { color: #b87575; }
+    .page-tab.tab-her.active, .page-tab.tab-her:hover { color: #e8a598; border-bottom-color: #e8a598; }
+    /* "Offers" tab gets gold pulse */
+    .page-tab.tab-offers { position: relative; }
+    .page-tab.tab-offers::after { content:''; position:absolute; top:14px; right:12px; width:6px; height:6px; background:var(--gold); border-radius:50%; animation: pulse-dot 1.8s ease-in-out infinite; }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(0.7)} }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* ══════════════════════════════════════════
+       ADVANCED FILTER BAR (price + badge)
+    ══════════════════════════════════════════ */
+    .adv-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 var(--section-x);
+      background: var(--dark3);
+      border-bottom: 1px solid rgba(201,168,76,0.06);
+      flex-wrap: wrap;
+    }
+    .adv-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border-right: 1px solid rgba(201,168,76,0.08);
+      padding: 14px 24px 14px 0;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .adv-filter-group:last-child { border-right: none; padding-right: 0; }
+    .adv-filter-label {
+      font-size: 8px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      color: var(--muted);
+      padding-right: 16px;
+      white-space: nowrap;
+    }
+    .adv-btn {
+      padding: 8px 16px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      margin: 4px 2px;
+    }
+    .adv-btn:hover { color: var(--gold); border-color: rgba(201,168,76,0.25); }
+    .adv-btn.active {
+      color: var(--gold);
+      border-color: rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.06);
+    }
+    .adv-clear {
+      margin-left: auto;
+      padding: 8px 16px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .adv-clear:hover { color: var(--gold); }
+    .adv-clear[style*="display:none"] { display: none !important; }
+
+    /* result count pill */
+    .result-count {
+      font-size: 10px;
+      font-family: sans-serif;
+      color: var(--muted);
+      letter-spacing: 1px;
+      padding: 14px var(--section-x) 0;
+    }
+    .result-count span { color: var(--gold); }
+
+    /* ══════════════════════════════════════════
+       FOR HER TAB — inline pink theme
+    ══════════════════════════════════════════ */
+    :root {
+      --pg-rose: #e8a598;
+      --pg-gold: #d4956a;
+      --pg-dark2: #1a1118;
+      --pg-dark3: #221520;
+      --pg-cream: #fdf6f0;
+      --pg-muted: #9e8080;
+      --pg-border: rgba(232,165,152,0.12);
+    }
+
+    #sectionHer { background: #1a1118; }
+
+    .her-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 20px var(--section-x);
+      background: #221520;
+      border-bottom: 1px solid var(--pg-border);
+      flex-wrap: wrap;
+    }
+    .her-filter-label {
+      font-size: 8px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      color: var(--pg-muted);
+      padding-right: 8px;
+    }
+    .her-btn {
+      padding: 9px 18px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      color: var(--pg-muted);
+      background: transparent;
+      border: 1px solid var(--pg-border);
+      cursor: pointer;
+      transition: all 0.22s;
+      white-space: nowrap;
+    }
+    .her-btn:hover, .her-btn.active {
+      color: var(--pg-rose);
+      border-color: rgba(232,165,152,0.4);
+      background: rgba(232,165,152,0.06);
+    }
+
+    .her-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      padding: 32px var(--section-x) 80px;
+    }
+
+    .her-card {
+      background: #221520;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .her-card:hover { transform: translateY(-4px); }
+    .her-card-img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+    .her-card-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: sepia(8%) saturate(108%);
+      transition: transform 0.6s;
+      opacity: 0;
+    }
+    .her-card-img.loaded { opacity: 1; transition: opacity 0.5s, transform 0.6s; }
+    .her-card:hover .her-card-img { transform: scale(1.05); }
+    .her-card-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: linear-gradient(135deg, var(--pg-rose), var(--pg-gold));
+      color: #fff; font-size: 7px; letter-spacing: 2px;
+      text-transform: uppercase; font-family: sans-serif; padding: 4px 10px;
+    }
+    .her-card-quick {
+      position: absolute; inset: 0;
+      background: rgba(26,17,24,0.55);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--pg-cream); font-family: sans-serif;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .her-card:hover .her-card-quick { opacity: 1; }
+    .her-card-info {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--pg-border);
+    }
+    .her-card-brand { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; font-family: sans-serif; color: var(--pg-rose); margin-bottom: 4px; }
+    .her-card-name { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--pg-cream); margin-bottom: 4px; line-height: 1.3; }
+    .her-card-price { font-size: 11px; color: var(--pg-gold); font-family: sans-serif; }
+
+    /* ══════════════════════════════════════════
+       OFFERS TAB — inline
+    ══════════════════════════════════════════ */
+    #sectionOffers { background: var(--dark2); }
+
+    .offers-tab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      padding: 40px var(--section-x) 80px;
+    }
+
+    .otab-card {
+      background: var(--dark3);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .otab-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .otab-img { aspect-ratio: 1; overflow: hidden; position: relative; }
+    .otab-img img { width:100%;height:100%;object-fit:cover;filter:brightness(0.75);transition:transform 0.6s, filter 0.4s; opacity:0; }
+    .otab-img img.loaded { opacity:1; transition:opacity 0.5s, transform 0.6s, filter 0.4s; }
+    .otab-card:hover .otab-img img { transform:scale(1.06);filter:brightness(0.88); }
+    .otab-tag {
+      position:absolute; top:14px; left:14px;
+      background:var(--gold); color:#000;
+      font-size:7px; letter-spacing:2px; text-transform:uppercase;
+      font-family:sans-serif; font-weight:600; padding:5px 12px;
+    }
+    .otab-body { padding: 32px 28px; display:flex; flex-direction:column; justify-content:center; gap:12px; }
+    .otab-title { font-family:'Playfair Display',serif; font-size:22px; color:var(--white); line-height:1.25; }
+    .otab-desc { font-size:11px; color:var(--muted); font-family:sans-serif; line-height:1.9; }
+    .otab-pricing { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+    .otab-original { font-size:12px; color:var(--muted); font-family:sans-serif; text-decoration:line-through; }
+    .otab-price { font-family:'Playfair Display',serif; font-size:24px; font-style:italic; }
+    .otab-saving { font-size:9px; letter-spacing:1.5px; text-transform:uppercase; background:rgba(201,168,76,0.1); color:var(--gold); font-family:sans-serif; padding:4px 10px; }
+    .otab-expiry { font-size:10px; color:var(--muted); font-family:sans-serif; letter-spacing:1px; padding-top:8px; border-top:1px solid rgba(201,168,76,0.08); }
+    .otab-cta {
+      align-self:flex-start; padding:12px 24px;
+      font-size:9px; letter-spacing:2px; text-transform:uppercase;
+      font-family:sans-serif; background:transparent;
+      border:1px solid rgba(201,168,76,0.35); color:var(--gold);
+      cursor:pointer; transition:all 0.25s;
+    }
+    .otab-cta:hover { background:var(--gold); color:#000; }
+
+    /* ══════════════════════════════════════════
+       MOBILE ACCORDION FILTER SYSTEM
+       On ≤768px: brand/price/badge collapse into
+       a single sticky bar. Dropdowns stack below
+       the bar as sticky panels (not fixed).
+    ══════════════════════════════════════════ */
+
+    /* ── Desktop: hide mobile bar only ── */
+    .mob-filter-bar { display: none; }
+    .mob-drop-panel { display: none; }
+
+    /* ══════════════════════════════════════════
+       SIDEBAR LAYOUT — desktop only (>768px)
+    ══════════════════════════════════════════ */
+    .collection-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 200px);
+      align-items: start;
+    }
+
+    .sidebar-filters {
+      position: sticky;
+      top: 140px; /* below nav + tabs */
+      background: var(--dark2);
+      border-right: 1px solid rgba(201,168,76,0.08);
+      padding: 32px 0 60px;
+      height: calc(100vh - 140px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .sidebar-filters::-webkit-scrollbar { display: none; }
+
+    .sidebar-section {
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-label {
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: sans-serif;
+      color: var(--gold);
+      margin-bottom: 10px;
+      padding-top: 4px;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: rgba(201,168,76,0.07);
+      margin: 20px 0;
+    }
+
+    /* Override sf-btn for sidebar — vertical style */
+    .sidebar-filters .sf-btn {
+      padding: 10px 12px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-family: sans-serif;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      border-bottom: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+      text-align: left;
+      width: 100%;
+    }
+    .sidebar-filters .sf-btn:hover,
+    .sidebar-filters .sf-btn.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201,168,76,0.04);
+    }
+
+    /* Override adv-btn for sidebar — vertical style */
+    .sidebar-filters .adv-btn {
+      padding: 10px 12px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-align: left;
+      width: 100%;
+      display: block;
+      border-left: 2px solid transparent;
+      margin: 0;
+    }
+    .sidebar-filters .adv-btn:hover { border-left-color: rgba(201,168,76,0.4); }
+    .sidebar-filters .adv-btn.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+      border: none;
+      border-left: 2px solid var(--gold);
+    }
+
+    /* clear btn in sidebar */
+    .sidebar-filters .adv-clear {
+      margin: 0 24px;
+      width: calc(100% - 48px);
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+
+    .sidebar-main {
+      min-width: 0;
+    }
+
+    /* Result count in sidebar layout */
+    .sidebar-main .result-count {
+      padding: 28px 40px 0;
+    }
+
+    /* Grid inside sidebar layout gets full width */
+    .sidebar-main .shop-grid-wrap {
+      padding: 24px 40px 80px;
+    }
+    .sidebar-main .shop-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    @media (max-width: 1200px) {
+      .sidebar-main .shop-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* mobile shop area — shown only on mobile */
+    .mob-shop-area { display: none; }
+    @media (max-width: 768px) {
+      .mob-shop-area {
+        display: block;
+        padding: 0 0 60px;
+      }
+      .mob-shop-area .result-count { padding: 12px 16px 0; }
+      .mob-shop-area .shop-grid-wrap { padding: 20px 12px 40px; }
+      .mob-shop-area .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+
+    @media (max-width: 1024px) {
+      .her-grid { grid-template-columns: repeat(3,1fr); }
+      .offers-tab-grid { grid-template-columns: 1fr; }
+      .otab-card { grid-template-columns: 1fr 1.5fr; }
+    }
+
+    @media (max-width: 768px) {
+      /* ── hide desktop sidebar layout ── */
+      #shopFilters { display: none !important; }
+      #advFilterBar { display: none !important; }
+
+      /* ── pill bar ── */
+      .mob-filter-bar {
+        display: flex;
+        align-items: stretch;
+        background: var(--dark2);
+        border-bottom: 1px solid rgba(201,168,76,0.10);
+        position: sticky;
+        top: 106px;
+        z-index: 95;
+      }
+
+      .mob-pill {
+        flex: 1;
+        display: flex;
+        align-items: stretch;
+        border-right: 1px solid rgba(201,168,76,0.08);
+      }
+      .mob-pill:last-of-type { border-right: none; }
+
+      .mob-pill-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 10px;
+        height: 48px;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-family: sans-serif;
+        color: var(--muted);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: color 0.2s, background 0.2s;
+        white-space: nowrap;
+        width: 100%;
+      }
+      .mob-pill-btn.has-active {
+        color: var(--gold);
+        background: rgba(201,168,76,0.06);
+      }
+      .mob-pill-btn svg {
+        width: 10px; height: 10px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        flex-shrink: 0;
+        transition: transform 0.22s ease;
+      }
+      .mob-pill.open .mob-pill-btn svg { transform: rotate(180deg); }
+
+      /* active dot */
+      .mob-pill-dot {
+        width: 5px; height: 5px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex-shrink: 0;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .mob-pill-btn.has-active .mob-pill-dot { opacity: 1; }
+
+      /* clear chip */
+      .mob-clear-chip {
+        flex-shrink: 0;
+        padding: 0 14px;
+        height: 48px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-family: sans-serif;
+        color: var(--muted);
+        background: transparent;
+        border: none;
+        border-left: 1px solid rgba(201,168,76,0.08);
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        gap: 5px;
+        transition: color 0.2s;
+        white-space: nowrap;
+      }
+      .mob-clear-chip.visible { display: flex; }
+      .mob-clear-chip:active { color: var(--gold); }
+
+      /* backdrop to close dropdowns */
+      .mob-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 199;
+        background: rgba(0,0,0,0.3);
+      }
+      .mob-backdrop.visible { display: block; }
+
+      /* ── dropdown panels — fixed, positioned by JS ── */
+      .mob-drop-panel {
+        position: fixed;
+        z-index: 200;
+        background: var(--dark3);
+        border: 1px solid rgba(201,168,76,0.18);
+        border-top: 2px solid var(--gold);
+        padding: 4px 0 8px;
+        display: none;
+        max-height: 55vh;
+        overflow-y: auto;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        border-radius: 0 0 4px 4px;
+      }
+      .mob-drop-panel.open { display: block; }
+
+      /* option rows inside panel */
+      .mob-opt {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 20px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-family: sans-serif;
+        color: var(--muted);
+        cursor: pointer;
+        transition: color 0.15s, background 0.15s;
+        gap: 12px;
+        border: none;
+        background: transparent;
+        width: 100%;
+        text-align: left;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mob-opt:active { background: rgba(201,168,76,0.05); }
+      .mob-opt.active { color: var(--gold); }
+
+      .mob-check {
+        width: 16px; height: 16px;
+        border: 1px solid rgba(201,168,76,0.25);
+        border-radius: 3px;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.15s;
+        font-size: 10px;
+        color: transparent;
+      }
+      .mob-opt.active .mob-check {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #000;
+        font-weight: 700;
+      }
+
+      .mob-drop-divider {
+        height: 1px;
+        background: rgba(201,168,76,0.07);
+        margin: 4px 0;
+      }
+
+      /* other mobile tweaks */
+      .page-tabs { padding: 0 16px; top: 60px; }
+      .page-tab { padding: 14px 12px; font-size: 9px; letter-spacing: 2px; }
+      .her-filter-bar { padding: 16px; }
+      .her-grid { grid-template-columns: repeat(2,1fr); padding: 24px 16px 60px; }
+      .offers-tab-grid { padding: 24px 16px 60px; }
+      .otab-card { grid-template-columns: 1fr; }
+      .otab-img { aspect-ratio: 16/9; }
+      .otab-body { padding: 24px 20px; }
+      .result-count { padding: 12px 16px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .her-grid { grid-template-columns: repeat(2,1fr); }
+      .mob-filter-bar { top: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curRing"></div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="logo" onclick="location.href='index.html'">
+      <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="logo-img">
+      <span>TimeWatch</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link active" href="collection.html">Collection</a>
+      <a class="nav-link" href="women.html">For Her</a>
+      <a class="nav-link" href="offers.html">Offers</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </div>
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="shop-hero">
+    <h1 id="pageHeroTitle">The Collection</h1>
+  </div>
+
+  <!-- TABS -->
+  <div class="page-tabs" id="pageTabs">
+    <button class="page-tab active" id="tabCollection" onclick="switchTab('collection')">Collection</button>
+    <button class="page-tab" id="tabBrands" onclick="switchTab('brands')">Brands</button>
+    <button class="page-tab tab-her" id="tabHer" onclick="switchTab('her')">For Her</button>
+    <button class="page-tab tab-offers" id="tabOffers" onclick="switchTab('offers')">Offers</button>
+  </div>
+
+  <!-- ═══════════════════════════════
+       TAB 1 — COLLECTION / SHOP
+  ═══════════════════════════════ -->
+  <div class="tab-section active" id="sectionCollection">
+
+    <!-- ── MOBILE ACCORDION FILTER BAR (≤768px only) ── -->
+    <div class="mob-filter-bar" id="mobFilterBar">
+
+      <!-- Brands pill -->
+      <div class="mob-pill" id="mobPillBrand">
+        <button class="mob-pill-btn" onclick="togglePill('mobPillBrand')">
+          <span class="mob-pill-dot"></span>
+          Brand
+          <svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+        </button>
+      </div>
+
+      <!-- Price pill -->
+      <div class="mob-pill" id="mobPillPrice">
+        <button class="mob-pill-btn" onclick="togglePill('mobPillPrice')">
+          <span class="mob-pill-dot"></span>
+          Price
+          <svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+        </button>
+      </div>
+
+      <!-- Badge pill -->
+      <div class="mob-pill" id="mobPillBadge">
+        <button class="mob-pill-btn" onclick="togglePill('mobPillBadge')">
+          <span class="mob-pill-dot"></span>
+          Badge
+          <svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg>
+        </button>
+      </div>
+
+      <!-- Clear chip (shown when any filter active) -->
+      <button class="mob-clear-chip" id="mobClearChip" onclick="mobClearAll()">
+        ✕ Clear
+      </button>
+    </div>
+
+    <!-- Backdrop to close open pills -->
+    <div class="mob-backdrop" id="mobBackdrop" onclick="closeAllPills()"></div>
+
+    <!-- ── DROPDOWN PANELS — outside sticky bar so position:fixed works ── -->
+    <div class="mob-drop-panel" id="mobDropBrand">
+      <button class="mob-opt active" onclick="mobSetBrand('All', this)">
+        All Watches <span class="mob-check"></span>
+      </button>
+      <div class="mob-drop-divider"></div>
+      <button class="mob-opt" onclick="mobSetBrand('Rolex', this)">Rolex <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Hublot', this)">Hublot <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Seiko', this)">Seiko <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Patek', this)">Patek Philippe <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Casio', this)">Casio <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Tissot', this)">Tissot <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Fossil', this)">Fossil <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Rado', this)">Rado <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Cartier', this)">Cartier <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBrand('Gshock', this)">G-Shock <span class="mob-check"></span></button>
+    </div>
+
+    <div class="mob-drop-panel" id="mobDropPrice">
+      <button class="mob-opt" onclick="mobSetPrice('under2k', this)">Under ₹2,000 <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetPrice('2k-3k', this)">₹2,000 – ₹3,000 <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetPrice('3k-5k', this)">₹3,000 – ₹5,000 <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetPrice('request', this)">On Request <span class="mob-check"></span></button>
+    </div>
+
+    <div class="mob-drop-panel" id="mobDropBadge">
+      <button class="mob-opt" onclick="mobSetBadge('New', this)">New <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Sale', this)">Sale <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Best Seller', this)">Best Seller <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Trending', this)">Trending <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Rare', this)">Rare <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Skeleton', this)">Skeleton <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Iconic', this)">Iconic <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Premium', this)">Premium <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Sporty', this)">Sporty <span class="mob-check"></span></button>
+      <button class="mob-opt" onclick="mobSetBadge('Vibrant', this)">Vibrant <span class="mob-check"></span></button>
+    </div>
+
+    <!-- mobile-only result + grid (hidden on desktop) -->
+    <div class="mob-shop-area">
+      <div class="result-count" id="resultCountMob"></div>
+      <div class="shop-grid-wrap">
+        <div class="shop-grid" id="shopGridMob"></div>
+      </div>
+    </div>
+
+    <!-- ── DESKTOP: sidebar + grid layout ── -->
+    <div class="collection-layout" id="shopFilters">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar-filters" id="advFilterBar">
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Brand</div>
+          <button class="sf-btn active" onclick="setFilter('All', this)">All Watches</button>
+          <button class="sf-btn" onclick="setFilter('Rolex', this)">Rolex</button>
+          <button class="sf-btn" onclick="setFilter('Hublot', this)">Hublot</button>
+          <button class="sf-btn" onclick="setFilter('Seiko', this)">Seiko</button>
+          <button class="sf-btn" onclick="setFilter('Patek', this)">Patek Philippe</button>
+          <button class="sf-btn" onclick="setFilter('Casio', this)">Casio</button>
+          <button class="sf-btn" onclick="setFilter('Tissot', this)">Tissot</button>
+          <button class="sf-btn" onclick="setFilter('Fossil', this)">Fossil</button>
+          <button class="sf-btn" onclick="setFilter('Rado', this)">Rado</button>
+          <button class="sf-btn" onclick="setFilter('Cartier', this)">Cartier</button>
+          <button class="sf-btn" onclick="setFilter('Gshock', this)">G-Shock</button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Price</div>
+          <button class="adv-btn" onclick="setPriceFilter('under2k', this)">Under ₹2,000</button>
+          <button class="adv-btn" onclick="setPriceFilter('2k-3k', this)">₹2,000 – ₹3,000</button>
+          <button class="adv-btn" onclick="setPriceFilter('3k-5k', this)">₹3,000 – ₹5,000</button>
+          <button class="adv-btn" onclick="setPriceFilter('request', this)">On Request</button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Badge</div>
+          <button class="adv-btn" onclick="setBadgeFilter('New', this)">New</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Sale', this)">Sale</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Best Seller', this)">Best Seller</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Trending', this)">Trending</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Rare', this)">Rare</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Skeleton', this)">Skeleton</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Iconic', this)">Iconic</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Premium', this)">Premium</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Sporty', this)">Sporty</button>
+          <button class="adv-btn" onclick="setBadgeFilter('Vibrant', this)">Vibrant</button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="adv-clear" id="advClearBtn" onclick="clearAdvFilters()" style="display:none">✕ Clear Filters</button>
+      </aside>
+
+      <!-- RIGHT: result count + grid -->
+      <div class="sidebar-main">
+        <div class="result-count" id="resultCount"></div>
+        <div class="shop-grid-wrap">
+          <div class="shop-grid" id="shopGrid"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       TAB 2 — BRANDS
+  ═══════════════════════════════ -->
+  <div class="tab-section" id="sectionBrands">
+    <div class="brands-list">
+      <div class="brand-row" onclick="setFilter('Rolex', null); switchTab('collection')">
+        <div><div class="brand-row-name">Rolex</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Premium Design Series</div></div>
+        <div class="brand-row-meta">10+ models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Hublot', null); switchTab('collection')">
+        <div><div class="brand-row-name">Hublot</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Automatic Edition</div></div>
+        <div class="brand-row-meta">10+ models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Seiko', null); switchTab('collection')">
+        <div><div class="brand-row-name">Seiko</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Classic Horizon Build</div></div>
+        <div class="brand-row-meta">4 models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Casio', null); switchTab('collection')">
+        <div><div class="brand-row-name">Casio</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Tokyo, Japan · Est. 1946</div></div>
+        <div class="brand-row-meta">5+ models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Tissot', null); switchTab('collection')">
+        <div><div class="brand-row-name">Tissot</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Chronograph Series</div></div>
+        <div class="brand-row-meta">5+ models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Patek', null); switchTab('collection')">
+        <div><div class="brand-row-name">Patek Philippe</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Automatic Movement</div></div>
+        <div class="brand-row-meta">3 models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Fossil', null); switchTab('collection')">
+        <div><div class="brand-row-name">Fossil</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Richardson, USA · Est. 1984</div></div>
+        <div class="brand-row-meta">5+ models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Rado', null); switchTab('collection')">
+        <div><div class="brand-row-name">Rado</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Lengnau, Switzerland · Est. 1917</div></div>
+        <div class="brand-row-meta">2 models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Cartier', null); switchTab('collection')">
+        <div><div class="brand-row-name">Cartier</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Paris, France · Est. 1847</div></div>
+        <div class="brand-row-meta">3 models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+      <div class="brand-row" onclick="setFilter('Gshock', null); switchTab('collection')">
+        <div><div class="brand-row-name">G-Shock</div><div style="font-size:10px;color:var(--muted);font-family:sans-serif;letter-spacing:2px;margin-top:4px">Tough Solar Series</div></div>
+        <div class="brand-row-meta">4 models available</div>
+        <div class="brand-row-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       TAB 3 — FOR HER
+  ═══════════════════════════════ -->
+  <div class="tab-section" id="sectionHer">
+    <div class="her-filter-bar" id="herFilterBar">
+      <span class="her-filter-label">Filter</span>
+      <!-- built by JS from womenWatches brands -->
+    </div>
+    <div class="her-grid" id="herGrid"></div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       TAB 4 — OFFERS
+  ═══════════════════════════════ -->
+  <div class="tab-section" id="sectionOffers">
+    <div class="offers-tab-grid" id="offersTabGrid"></div>
+  </div>
+
+  <!-- WHATSAPP FLOAT -->
+  <div class="wa-float" onclick="openWhatsApp('Hello! I\'m interested in a watch from TimeWatch.')" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="global-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="favicon_io/WhatsApp Image 2026-05-17 at 5.10.41 PM.jpeg" alt="TimeWatch" class="footer-logo">
+          <span>TimeWatch</span>
+        </div>
+        <p class="footer-tagline">Premium luxury watches in Bhatkal including Rolex, Tissot, Casio, Seiko and more.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <div class="footer-links">
+          <a class="footer-link" href="index.html">Home</a>
+          <a class="footer-link" href="collection.html">Collection</a>
+          <a class="footer-link" href="collection.html#brands">Brands</a>
+          <a class="footer-link" href="info.html#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <span class="footer-link">Bhatkal, Karnataka</span>
+          <span class="footer-link">+91 7353432767</span>
+          <span class="footer-link">WhatsApp Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 TimeWatch — Luxury Watches in Bhatkal</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    const watches     = window.watches;
+    const womenWatches = window.womenWatches || [];
+    const offers      = window.offers || [];
+    const WA          = window.WA;
+
+    /* ══════════════════════════════════════════
+       STATE
+    ══════════════════════════════════════════ */
+    let currentBrand = 'All';
+    let currentPrice = null;   // 'under2k' | '2k-3k' | '3k-5k' | 'request'
+    let currentBadge = null;   // any badge string
+
+    /* ══════════════════════════════════════════
+       TAB SWITCHING
+    ══════════════════════════════════════════ */
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('section' + cap(tab)).classList.add('active');
+      document.getElementById('tab' + cap(tab)).classList.add('active');
+
+      const titles = { collection: 'The Collection', brands: 'Our Brands', her: 'For Her', offers: 'Current Offers' };
+      document.getElementById('pageHeroTitle').textContent = titles[tab] || 'The Collection';
+
+      if (tab === 'her') renderHer('All');
+      if (tab === 'offers') renderOffers();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+    /* ══════════════════════════════════════════
+       PRICE PARSER — handles ₹1,800 / 1,800 / On Request
+    ══════════════════════════════════════════ */
+    function parsePrice(priceStr) {
+      if (!priceStr || priceStr.toLowerCase().includes('request')) return null; // null = on-request
+      const n = parseFloat(priceStr.replace(/[₹,\s]/g, ''));
+      return isNaN(n) ? null : n;
+    }
+
+    function priceInRange(watch, range) {
+      const p = parsePrice(watch.price);
+      if (range === 'request') return p === null;
+      if (p === null) return false;
+      if (range === 'under2k') return p < 2000;
+      if (range === '2k-3k')   return p >= 2000 && p <= 3000;
+      if (range === '3k-5k')   return p > 3000 && p <= 5000;
+      return true;
+    }
+
+    /* ══════════════════════════════════════════
+       APPLY ALL FILTERS
+    ══════════════════════════════════════════ */
+    function applyFilters() {
+      let result = watches;
+      if (currentBrand !== 'All') result = result.filter(w => w.brand === currentBrand);
+      if (currentPrice)           result = result.filter(w => priceInRange(w, currentPrice));
+      if (currentBadge)           result = result.filter(w => w.badge === currentBadge);
+      renderShop(result);
+      updateResultCount(result.length);
+      updateClearBtn();
+    }
+
+    function updateResultCount(n) {
+      const filters = [currentBrand !== 'All' && currentBrand, currentPrice, currentBadge].filter(Boolean);
+      const txt = filters.length ? `<span>${n}</span> watch${n !== 1 ? 'es' : ''} found` : '';
+      const el = document.getElementById('resultCount');
+      if (el) el.innerHTML = txt;
+      const elMob = document.getElementById('resultCountMob');
+      if (elMob) elMob.innerHTML = txt;
+    }
+
+    function updateClearBtn() {
+      const hasFilter = currentBrand !== 'All' || currentPrice || currentBadge;
+      const btn = document.getElementById('advClearBtn');
+      if (btn) btn.style.display = hasFilter ? '' : 'none';
+    }
+
+    /* ══════════════════════════════════════════
+       BRAND FILTER (existing top row)
+    ══════════════════════════════════════════ */
+    function setFilter(brand, btn) {
+      currentBrand = brand;
+      document.querySelectorAll('#shopFilters .sf-btn').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        document.querySelectorAll('#shopFilters .sf-btn').forEach(b => {
+          if (b.textContent.trim() === brand || (brand === 'All' && b.textContent.includes('All')))
+            b.classList.add('active');
+        });
+      }
+      applyFilters();
+    }
+
+    /* ══════════════════════════════════════════
+       PRICE FILTER
+    ══════════════════════════════════════════ */
+    function setPriceFilter(range, btn) {
+      if (currentPrice === range) {
+        // toggle off
+        currentPrice = null;
+        btn.classList.remove('active');
+      } else {
+        currentPrice = range;
+        document.querySelectorAll('#advFilterBar .adv-btn').forEach(b => {
+          if (b.onclick && b.onclick.toString().includes('setPriceFilter')) b.classList.remove('active');
+        });
+        btn.classList.add('active');
+      }
+      applyFilters();
+    }
+
+    /* ══════════════════════════════════════════
+       BADGE FILTER
+    ══════════════════════════════════════════ */
+    function setBadgeFilter(badge, btn) {
+      if (currentBadge === badge) {
+        currentBadge = null;
+        btn.classList.remove('active');
+      } else {
+        currentBadge = badge;
+        document.querySelectorAll('#advFilterBar .adv-btn').forEach(b => {
+          if (b.onclick && b.onclick.toString().includes('setBadgeFilter')) b.classList.remove('active');
+        });
+        btn.classList.add('active');
+      }
+      applyFilters();
+    }
+
+    /* ══════════════════════════════════════════
+       CLEAR ALL ADVANCED FILTERS
+    ══════════════════════════════════════════ */
+    function clearAdvFilters() {
+      currentPrice = null;
+      currentBadge = null;
+      document.querySelectorAll('#advFilterBar .adv-btn').forEach(b => b.classList.remove('active'));
+      applyFilters();
+    }
+
+    /* ══════════════════════════════════════════
+       RENDER SHOP GRID
+    ══════════════════════════════════════════ */
+    function renderShop(items) {
+      const html = items.length === 0
+        ? `<div style="grid-column:1/-1;padding:80px 0;text-align:center;color:var(--muted);font-family:sans-serif;font-size:13px;letter-spacing:1px">No watches match these filters. <button onclick="clearAdvFilters(); setFilter('All',null)" style="background:none;border:none;color:var(--gold);cursor:pointer;font-family:sans-serif;font-size:13px;text-decoration:underline">Clear filters</button></div>`
+        : items.map(w => `
+        <div class="s-card" onclick="location.href='detail.html?id=${w.id}'">
+          <div class="s-card-img-wrap">
+            ${w.badge ? `<div class="s-card-badge">${w.badge}</div>` : ''}
+            <img class="s-card-img" src="${w.img}" alt="${w.name}" loading="lazy" />
+            <div class="s-card-quick">View Details →</div>
+          </div>
+          <div class="s-card-info">
+            <div class="s-brand">${w.brand}</div>
+            <div class="s-name">${w.name}</div>
+            <div class="s-price">${w.price}</div>
+          </div>
+        </div>
+      `).join('');
+      const el = document.getElementById('shopGrid');
+      if (el) el.innerHTML = html;
+      const elMob = document.getElementById('shopGridMob');
+      if (elMob) elMob.innerHTML = html;
+      initImageLoadAnimations();
+    }
+
+    /* ══════════════════════════════════════════
+       RENDER FOR HER GRID
+    ══════════════════════════════════════════ */
+    let herCurrentFilter = 'All';
+
+    function renderHer(filter) {
+      herCurrentFilter = filter;
+
+      // Build brand filter buttons dynamically
+      const bar = document.getElementById('herFilterBar');
+      if (bar && bar.children.length <= 1) {
+        const brands = [...new Set(womenWatches.map(w => w.brand))];
+        const allBtn = `<button class="her-btn${filter==='All'?' active':''}" onclick="renderHer('All'); setHerBtn(this)">All</button>`;
+        const brandBtns = brands.map(b =>
+          `<button class="her-btn" onclick="renderHer('${b}'); setHerBtn(this)">${b}</button>`
+        ).join('');
+        bar.innerHTML = `<span class="her-filter-label">Filter</span>${allBtn}${brandBtns}`;
+      }
+
+      const el = document.getElementById('herGrid');
+      if (!el) return;
+      const items = filter === 'All' ? womenWatches : womenWatches.filter(w => w.brand === filter);
+
+      if (items.length === 0) {
+        el.innerHTML = `<div style="grid-column:1/-1;padding:80px 0;text-align:center;color:var(--pg-muted);font-family:sans-serif;font-size:13px">No watches in this category.</div>`;
+        return;
+      }
+      el.innerHTML = items.map(w => `
+        <div class="her-card" onclick="openWhatsApp('Hello! I am interested in the ${w.brand} ${w.name} at ${w.price}. Is it available?')">
+          <div class="her-card-img-wrap">
+            ${w.badge ? `<div class="her-card-badge">${w.badge}</div>` : ''}
+            <img class="her-card-img" src="${w.img}" alt="${w.name}" loading="lazy" />
+            <div class="her-card-quick">Enquire on WhatsApp →</div>
+          </div>
+          <div class="her-card-info">
+            <div class="her-card-brand">${w.brand}</div>
+            <div class="her-card-name">${w.name}</div>
+            <div class="her-card-price">${w.price}</div>
+          </div>
+        </div>
+      `).join('');
+      initImageLoadAnimations();
+    }
+
+    function setHerBtn(btn) {
+      document.querySelectorAll('#herFilterBar .her-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    /* ══════════════════════════════════════════
+       RENDER OFFERS GRID
+    ══════════════════════════════════════════ */
+    function renderOffers() {
+      const el = document.getElementById('offersTabGrid');
+      if (!el || el.children.length > 0) return; // already rendered
+      el.innerHTML = offers.map(offer => {
+        const link = offer.link
+          ? offer.link
+          : (offer.watchId ? `detail.html?id=${offer.watchId}` : 'offers.html');
+        return `
+          <div class="otab-card" onclick="location.href='${link}'">
+            <div class="otab-img">
+              <img src="${offer.img}" alt="${offer.title}" loading="lazy" />
+              <div class="otab-tag">${offer.tag}</div>
+            </div>
+            <div class="otab-body">
+              <div class="otab-title">${offer.title}</div>
+              <p class="otab-desc">${offer.desc}</p>
+              <div class="otab-pricing">
+                ${offer.originalPrice ? `<span class="otab-original">${offer.originalPrice}</span>` : ''}
+                <span class="otab-price" style="color:${offer.color}">${offer.offerPrice}</span>
+                <span class="otab-saving">${offer.saving}</span>
+              </div>
+              <div class="otab-expiry">⏱ ${offer.expiry}</div>
+              <button class="otab-cta" onclick="event.stopPropagation();location.href='${link}'">
+                ${offer.link === 'women.html' ? 'Shop For Her →' : 'View Watch →'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      initImageLoadAnimations();
+    }
+
+    /* ══════════════════════════════════════════
+       UTILITIES
+    ══════════════════════════════════════════ */
+    function openWhatsApp(msg) {
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function initImageLoadAnimations() {
+      document.querySelectorAll('img').forEach(img => {
+        if (img.complete) img.classList.add('loaded');
+        else img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+      });
+    }
+
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+
+    /* ── Nav scroll ── */
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    });
+
+    /* ── Cursor ── */
+    const cur  = document.getElementById('cur');
+    const ring = document.getElementById('curRing');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+    function animateCursor() {
+      if (cur && ring) {
+        cur.style.left  = `${mouseX}px`; cur.style.top  = `${mouseY}px`;
+        ring.style.left = `${mouseX}px`; ring.style.top = `${mouseY}px`;
+      }
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('button,a,[onclick]').forEach(el => {
+      el.addEventListener('mouseenter', () => ring?.classList.add('expand'));
+      el.addEventListener('mouseleave', () => ring?.classList.remove('expand'));
+    });
+
+    /* ══════════════════════════════════════════
+       MOBILE ACCORDION FILTER LOGIC
+    ══════════════════════════════════════════ */
+
+    function togglePill(pillId) {
+      const pill = document.getElementById(pillId);
+      const dropId = { mobPillBrand: 'mobDropBrand', mobPillPrice: 'mobDropPrice', mobPillBadge: 'mobDropBadge' }[pillId];
+      const drop = document.getElementById(dropId);
+      const isOpen = drop.classList.contains('open');
+      closeAllPills();
+      if (!isOpen) {
+        pill.classList.add('open');
+        const btnRect = pill.querySelector('.mob-pill-btn').getBoundingClientRect();
+        const dropW = 230;
+        let left = btnRect.left;
+        if (left + dropW > window.innerWidth - 8) left = window.innerWidth - dropW - 8;
+        drop.style.top  = btnRect.bottom + 'px';
+        drop.style.left = Math.max(0, left) + 'px';
+        drop.style.width = dropW + 'px';
+        drop.classList.add('open');
+        document.getElementById('mobBackdrop').classList.add('visible');
+      }
+    }
+
+    function closeAllPills() {
+      document.querySelectorAll('.mob-pill.open').forEach(p => p.classList.remove('open'));
+      document.querySelectorAll('.mob-drop-panel.open').forEach(d => d.classList.remove('open'));
+      const bd = document.getElementById('mobBackdrop');
+      if (bd) bd.classList.remove('visible');
+    }
+
+    function mobSetBrand(brand, btn) {
+      // update state & desktop filter too
+      currentBrand = brand;
+      // sync desktop brand buttons
+      document.querySelectorAll('#shopFilters .sf-btn').forEach(b => {
+        b.classList.toggle('active',
+          b.textContent.trim() === brand || (brand === 'All' && b.textContent.includes('All')));
+      });
+      // update mobile opts
+      document.querySelectorAll('#mobDropBrand .mob-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // update pill label
+      const label = brand === 'All' ? 'Brand' : brand;
+      mobUpdatePillLabel('mobPillBrand', label, brand !== 'All');
+      closeAllPills();
+      applyFilters();
+    }
+
+    function mobSetPrice(range, btn) {
+      if (currentPrice === range) {
+        currentPrice = null;
+        btn.classList.remove('active');
+        mobUpdatePillLabel('mobPillPrice', 'Price', false);
+      } else {
+        currentPrice = range;
+        document.querySelectorAll('#mobDropPrice .mob-opt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const labels = { under2k: '< ₹2k', '2k-3k': '₹2k–3k', '3k-5k': '₹3k–5k', request: 'On Req.' };
+        mobUpdatePillLabel('mobPillPrice', labels[range], true);
+        // sync desktop
+        document.querySelectorAll('#advFilterBar .adv-btn').forEach(b => {
+          if (b.onclick?.toString().includes('setPriceFilter'))
+            b.classList.toggle('active', b.onclick.toString().includes(`'${range}'`));
+        });
+      }
+      closeAllPills();
+      applyFilters();
+    }
+
+    function mobSetBadge(badge, btn) {
+      if (currentBadge === badge) {
+        currentBadge = null;
+        btn.classList.remove('active');
+        mobUpdatePillLabel('mobPillBadge', 'Badge', false);
+      } else {
+        currentBadge = badge;
+        document.querySelectorAll('#mobDropBadge .mob-opt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const short = badge.length > 8 ? badge.slice(0,8) + '…' : badge;
+        mobUpdatePillLabel('mobPillBadge', short, true);
+        // sync desktop
+        document.querySelectorAll('#advFilterBar .adv-btn').forEach(b => {
+          if (b.onclick?.toString().includes('setBadgeFilter'))
+            b.classList.toggle('active', b.onclick.toString().includes(`'${badge}'`));
+        });
+      }
+      closeAllPills();
+      applyFilters();
+    }
+
+    function mobUpdatePillLabel(pillId, label, hasActive) {
+      const pill = document.getElementById(pillId);
+      if (!pill) return;
+      const btn = pill.querySelector('.mob-pill-btn');
+      // update text node (first child text)
+      const textNodes = [...btn.childNodes].filter(n => n.nodeType === 3);
+      if (textNodes.length) textNodes[0].textContent = label + ' ';
+      btn.classList.toggle('has-active', hasActive);
+      updateMobClearChip();
+    }
+
+    function updateMobClearChip() {
+      const chip = document.getElementById('mobClearChip');
+      if (!chip) return;
+      const hasAny = currentBrand !== 'All' || currentPrice || currentBadge;
+      chip.classList.toggle('visible', hasAny);
+    }
+
+    function mobClearAll() {
+      currentBrand = 'All';
+      currentPrice = null;
+      currentBadge = null;
+      // reset desktop
+      document.querySelectorAll('#shopFilters .sf-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+      document.querySelectorAll('#advFilterBar .adv-btn').forEach(b => b.classList.remove('active'));
+      // reset mobile opts
+      document.querySelectorAll('.mob-opt').forEach(b => b.classList.remove('active'));
+      document.querySelector('#mobDropBrand .mob-opt')?.classList.add('active'); // "All Watches"
+      // reset pill labels
+      mobUpdatePillLabel('mobPillBrand', 'Brand', false);
+      mobUpdatePillLabel('mobPillPrice', 'Price', false);
+      mobUpdatePillLabel('mobPillBadge', 'Badge', false);
+      // also hide desktop clear btn
+      const dclear = document.getElementById('advClearBtn');
+      if (dclear) dclear.style.display = 'none';
+      applyFilters();
+    }
+
+    /* ══════════════════════════════════════════
+       INIT — handle URL param ?brand=X and #brands / #her / #offers
+    ══════════════════════════════════════════ */
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const hash   = window.location.hash.replace('#','');
+
+      if (hash === 'brands') {
+        switchTab('brands');
+      } else if (hash === 'her') {
+        switchTab('her');
+      } else if (hash === 'offers') {
+        switchTab('offers');
+      } else {
+        const brand = params.get('brand');
+        if (brand) setFilter(brand, null);
+        else       renderShop(watches);
+        updateResultCount(watches.length);
+      }
+    })();
+  </script>
+</body>
+</html>
